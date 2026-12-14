@@ -275,7 +275,8 @@ section { padding: 130px 0; position: relative; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .apparait, .js-ok .apparait, .entre { opacity: 1; transform: none; }
+  .apparait, .js-ok .apparait, .entre, .js-ok .entre { opacity: 1; transform: none; }
+  .js-ok .mots .mot > span { transform: none; }
 }
 
 /* débordements sur petit écran */

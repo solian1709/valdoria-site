@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boutique — Valdoria</title>
+  <meta name="description" content="Boutique officielle de Valdoria : grades VIP, VIP+, Élite, Légende et clés de caisses.">
+  <meta property="og:title" content="Boutique — Valdoria">
+  <meta property="og:image" content="https://valdoria-skyblock.fr/img/logo.png">
+  <meta name="theme-color" content="#07081a">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-boutique">
+<div class="chargement" aria-hidden="true"><img src="img/logo.png" alt=""></div>
+<div class="progression" aria-hidden="true"></div>
+<div class="page-fond" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span class="orbe o3"></span></div>
+
+<header class="entete">
+  <div class="conteneur barre">
+    <a class="marque" href="index.html"><img src="img/favicon.png" alt="">VALDORIA</a>
+    <button class="menu-bouton" aria-expanded="false" aria-controls="nav">Menu</button>
+    <ul class="nav" id="nav">
+      <li><a href="index.html#royaume">Le royaume</a></li>
+      <li><a href="index.html#classements">Classements</a></li>
+      <li><a href="index.html#vote">Vote</a></li>
+      <li><a href="boutique.html" aria-current="page">Boutique</a></li>
+      <li><a href="regles.html">Règles</a></li>
+      <li class="jouer"><a href="index.html#rejoindre">Jouer</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- En-tête boutique -->
+  <div class="boutique-heros">
+    <div class="conteneur">
+      <div class="boutique-heros-texte">
+        <span class="puce entre"><b>BOUTIQUE</b> Soutiens le royaume</span>
+        <h1 class="entre">Brille dans <span class="degrade">tout le royaume</span></h1>
+        <p class="intro entre">Grades et clés pour soutenir Valdoria. Chaque achat aide à payer le serveur et à créer les prochaines nouveautés.</p>
+        <div class="actions entre">
+          <a class="bouton bouton-or" href="#grades">Voir les grades</a>
+          <a class="bouton bouton-verre" href="#cles">Clés de caisses</a>
+        </div>
+      </div>
+      <div class="vitrine-3d entre" aria-hidden="true">
+        <div class="coffre c-roi"><div class="face f1"></div><div class="face f2"></div><div class="face f3"></div><div class="face f4"></div><div class="face f5"></div><div class="face f6"></div></div>
+        <div class="coffre c-chevalier"><div class="face f1"></div><div class="face f2"></div><div class="face f3"></div><div class="face f4"></div><div class="face f5"></div><div class="face f6"></div></div>
+        <div class="coffre c-paysan"><div class="face f1"></div><div class="face f2"></div><div class="face f3"></div><div class="face f4"></div><div class="face f5"></div><div class="face f6"></div></div>
+        <div class="halo"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grades -->
+  <section id="grades">
+    <div class="conteneur">
+      <div class="entete-section centre apparait">
+        <span class="surtitre">Grades</span>
+        <h2 data-mots>Choisis ton grade</h2>
+        <p>Payé une seule fois, gardé à vie. Les avantages des grades se cumulent avec les rangs gagnés en jeu.</p>
+      </div>
+      <div class="grades" id="liste-grades"></div>
+
+      <div class="comparatif apparait">
+        <h3>Comparer les grades</h3>
+        <div class="tableau-defile">
+          <table id="table-grades"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clés -->
+  <section id="cles">
+    <div class="conteneur">
+      <div class="entete-section centre apparait">
+        <span class="surtitre">Clés de caisses</span>
+        <h2 data-mots>Tente ta chance</h2>
+        <p>Ouvre les coffres au spawn et découvre leur roulette animée. Plus le lot est gros, plus la remise est grande.</p>
+      </div>
+      <div class="cles" id="liste-cles"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="conteneur faq">
+      <div class="entete-section apparait">
+        <span class="surtitre">Questions</span>
+        <h2 data-mots>Bon à savoir</h2>
+      </div>
+      <div class="questions apparait">
+        <details><summary>Quand vais-je recevoir mon achat ?</summary><p>Automatiquement, en quelques minutes, dès ta prochaine connexion au serveur. Pense à bien écrire ton pseudo.</p></details>
+        <details><summary>Quels moyens de paiement ?</summary><p>Carte bancaire et PayPal, via une plateforme de paiement sécurisée. Valdoria ne voit jamais tes informations bancaires.</p></details>
+        <details><summary>Le grade est-il à vie ?</summary><p>Oui. Il est payé une seule fois et reste sur ton compte.</p></details>
+        <details><summary>Je n'ai pas reçu mon achat, que faire ?</summary><p>Ouvre un ticket sur le Discord avec ton pseudo et le reçu de paiement : le staff s'en occupe rapidement.</p></details>
+        <details><summary>Je suis mineur, puis-je acheter ?</summary><p>Demande l'accord d'un parent avant tout achat.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <span>© Valdoria — Non affilié à Mojang ni Microsoft. Les achats soutiennent le serveur.</span>
+    <nav>
+      <a href="regles.html">Règles</a>
+      <a href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Fenêtre d'achat -->
+<dialog class="fenetre" id="fenetre">
+  <form method="dialog" class="fenetre-corps">
+    <button class="fermer" value="fermer" aria-label="Fermer">×</button>
+    <span class="etiquette">Bientôt</span>
+    <h3 id="fenetre-titre">VIP</h3>
+    <p class="fenetre-prix" id="fenetre-prix"></p>
+    <p>Le paiement en ligne ouvre très bientôt. Rejoins le Discord pour être prévenu dès l'ouverture.</p>
+    <a class="bouton bouton-discord" href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Être prévenu sur Discord</a>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status">Copié !</div>
+<script src="script.js"></script>
+<script src="boutique.js"></script>
+</body>
+</html>

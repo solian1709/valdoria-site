@@ -80,7 +80,7 @@ h3 { font-size: 1.25rem; }
 .bouton-discord:hover { filter: brightness(1.1); transform: translateY(-2px); }
 
 /* ---------- chargement ---------- */
-.chargement { display: none; }
+.chargement { display: none; pointer-events: none; }
 .js-ok .chargement {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--nuit);
   transition: opacity .7s, visibility .7s; animation: auto-fin 0s 4s forwards;
@@ -89,7 +89,7 @@ h3 { font-size: 1.25rem; }
 .js-ok .chargement img { width: 96px; animation: respire 1.8s ease-in-out infinite; }
 .js-ok .chargement span { width: 140px; height: 1px; background: var(--ligne); position: relative; overflow: hidden; }
 .js-ok .chargement span::after { content: ""; position: absolute; inset: 0; background: var(--or); animation: charge 1.2s var(--courbe) infinite; }
-.charge .chargement { opacity: 0; visibility: hidden; }
+.charge .chargement { opacity: 0; visibility: hidden; pointer-events: none; }
 @keyframes auto-fin { to { opacity: 0; visibility: hidden; } }
 @keyframes respire { 50% { transform: scale(1.05); filter: drop-shadow(0 0 24px rgba(214,178,94,.45)); } }
 @keyframes charge { from { transform: translateX(-100%); } to { transform: translateX(100%); } }

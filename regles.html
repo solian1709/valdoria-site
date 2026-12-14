@@ -5,17 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Règlement — Valdoria</title>
   <meta name="description" content="Le règlement du serveur Minecraft skyblock Valdoria.">
-  <meta name="theme-color" content="#07081a">
+  <meta name="theme-color" content="#05070f">
   <link rel="icon" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-<div class="chargement" aria-hidden="true"><img src="img/logo.png" alt=""></div>
+<div class="chargement" aria-hidden="true"><div><img src="img/logo.png" alt=""><span></span></div></div>
 <div class="progression" aria-hidden="true"></div>
-<div class="page-fond" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span class="orbe o3"></span></div>
 
 <header class="entete">
   <div class="conteneur barre">
@@ -27,65 +26,85 @@
       <li><a href="index.html#vote">Vote</a></li>
       <li><a href="boutique.html">Boutique</a></li>
       <li><a href="regles.html" aria-current="page">Règles</a></li>
-      <li class="jouer"><a href="index.html#rejoindre">Jouer</a></li>
+      <li class="jouer"><a class="bouton bouton-or" href="index.html#rejoindre">Jouer</a></li>
     </ul>
   </div>
 </header>
 
-<main class="conteneur">
-  <div class="page-titre">
-    <span class="surtitre">Charte du royaume</span>
-    <h2 style="font-size:clamp(2.4rem,6vw,4rem)"><span class="degrade">Règlement</span></h2>
-    <p>En te connectant à Valdoria, tu acceptes ces règles. Le staff peut sanctionner tout comportement qui nuit au serveur, même s'il n'est pas écrit ici.</p>
+<main>
+  <div class="page-heros">
+    <div class="ciel" aria-hidden="true"></div>
+    <div class="rayons" aria-hidden="true"></div>
+    <canvas class="braises" aria-hidden="true"></canvas>
+    <div class="conteneur">
+      <div class="centre entre"><span class="surtitre">Charte du royaume</span></div>
+      <h1 class="entre">Règlement</h1>
+      <p class="entre">En te connectant à Valdoria, tu acceptes ces règles. Le staff peut sanctionner tout comportement qui nuit au serveur, même s'il n'est pas écrit ici.</p>
+    </div>
   </div>
 
-  <div class="regles">
-    <article class="carte apparait">
-      <h2><span>1</span>Respect</h2>
-      <ol>
-        <li>Pas d'insultes, de moqueries, de harcèlement ni de propos discriminatoires (racisme, sexisme, homophobie…).</li>
-        <li>Pas de menaces, de chantage ni de divulgation d'informations personnelles.</li>
-        <li>Respecte les décisions du staff. En cas de désaccord, ouvre un ticket sur le Discord, calmement.</li>
-      </ol>
+  <div class="conteneur regles">
+    <article class="regle apparait">
+      <span>I</span>
+      <div>
+        <h2>Respect</h2>
+        <ol>
+          <li>Pas d'insultes, de moqueries, de harcèlement ni de propos discriminatoires (racisme, sexisme, homophobie…).</li>
+          <li>Pas de menaces, de chantage ni de divulgation d'informations personnelles.</li>
+          <li>Respecte les décisions du staff. En cas de désaccord, ouvre un ticket sur le Discord, calmement.</li>
+        </ol>
+      </div>
     </article>
 
-    <article class="carte apparait">
-      <h2><span>2</span>Chat</h2>
-      <ol>
-        <li>Pas de spam, de flood ni de messages en majuscules à répétition.</li>
-        <li>Pas de publicité pour un autre serveur, un site ou une chaîne sans accord du staff.</li>
-        <li>Pas de contenu choquant, sexuel ou violent, ni de liens douteux.</li>
-      </ol>
+    <article class="regle apparait">
+      <span>II</span>
+      <div>
+        <h2>Chat</h2>
+        <ol>
+          <li>Pas de spam, de flood ni de messages en majuscules à répétition.</li>
+          <li>Pas de publicité pour un autre serveur, un site ou une chaîne sans accord du staff.</li>
+          <li>Pas de contenu choquant, sexuel ou violent, ni de liens douteux.</li>
+        </ol>
+      </div>
     </article>
 
-    <article class="carte apparait">
-      <h2><span>3</span>Triche</h2>
-      <ol>
-        <li><strong>Interdits</strong> : cheats, clients modifiés, X-ray (mods ou packs), macros et autoclickers, bots de farm.</li>
-        <li><strong>Autorisés</strong> : mods d'optimisation et d'affichage (OptiFine, Sodium, minimap sans radar de joueurs ni de minerais).</li>
-        <li>Exploiter un bug (duplication, contournement de limite, argent infini…) est interdit. Signale-le au staff : un signalement honnête peut être récompensé.</li>
-        <li>Un compte par joueur. Les doubles comptes pour farmer, voter ou contourner une sanction sont interdits.</li>
-      </ol>
+    <article class="regle apparait">
+      <span>III</span>
+      <div>
+        <h2>Triche</h2>
+        <ol>
+          <li><strong>Interdits</strong> : cheats, clients modifiés, X-ray (mods ou packs), macros et autoclickers, bots de farm.</li>
+          <li><strong>Autorisés</strong> : mods d'optimisation et d'affichage (OptiFine, Sodium, minimap sans radar de joueurs ni de minerais).</li>
+          <li>Exploiter un bug (duplication, contournement de limite, argent infini…) est interdit. Signale-le au staff : un signalement honnête peut être récompensé.</li>
+          <li>Un compte par joueur. Les doubles comptes pour farmer, voter ou contourner une sanction sont interdits.</li>
+        </ol>
+      </div>
     </article>
 
-    <article class="carte apparait">
-      <h2><span>4</span>Commerce et îles</h2>
-      <ol>
-        <li>Les arnaques sont interdites : un échange annoncé doit être respecté.</li>
-        <li>La vente d'objets, d'argent ou de comptes contre de l'argent réel est interdite.</li>
-        <li>Pas de piège ni de vol sur l'île d'un autre joueur qui t'a invité.</li>
-        <li>Pas de construction offensante ou inappropriée, sur ton île comme au spawn.</li>
-        <li>Les machines et fermes qui font ralentir le serveur peuvent être retirées par le staff.</li>
-      </ol>
+    <article class="regle apparait">
+      <span>IV</span>
+      <div>
+        <h2>Commerce et îles</h2>
+        <ol>
+          <li>Les arnaques sont interdites : un échange annoncé doit être respecté.</li>
+          <li>La vente d'objets, d'argent ou de comptes contre de l'argent réel est interdite.</li>
+          <li>Pas de piège ni de vol sur l'île d'un autre joueur qui t'a invité.</li>
+          <li>Pas de construction offensante ou inappropriée, sur ton île comme au spawn.</li>
+          <li>Les machines et fermes qui font ralentir le serveur peuvent être retirées par le staff.</li>
+        </ol>
+      </div>
     </article>
 
-    <article class="carte apparait">
-      <h2><span>5</span>Sanctions</h2>
-      <ol>
-        <li>Selon la gravité : avertissement, mute, retrait des gains obtenus, bannissement temporaire ou définitif.</li>
-        <li>Les gains obtenus par triche ou par bug sont retirés, pour toi comme pour les membres de ton île qui en ont profité.</li>
-        <li>Une contestation se fait uniquement par ticket sur le Discord.</li>
-      </ol>
+    <article class="regle apparait">
+      <span>V</span>
+      <div>
+        <h2>Sanctions</h2>
+        <ol>
+          <li>Selon la gravité : avertissement, mute, retrait des gains obtenus, bannissement temporaire ou définitif.</li>
+          <li>Les gains obtenus par triche ou par bug sont retirés, pour toi comme pour les membres de ton île qui en ont profité.</li>
+          <li>Une contestation se fait uniquement par ticket sur le Discord.</li>
+        </ol>
+      </div>
     </article>
 
     <p class="note">Une question ? Viens nous voir sur le <a href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Discord</a>.</p>
@@ -94,14 +113,20 @@
 
 <footer class="pied">
   <div class="conteneur">
-    <span>© Valdoria — Serveur non affilié à Mojang ni Microsoft.</span>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Discord</a>
-    </nav>
+    <div class="pied-grille">
+      <div>
+        <a class="marque" href="index.html"><img src="img/favicon.png" alt="">VALDORIA</a>
+        <p>Serveur Minecraft skyblock français. Java et Bedrock.</p>
+      </div>
+      <div><h4>Jouer</h4><ul><li><a href="index.html#rejoindre">Rejoindre</a></li><li><a href="index.html#classements">Classements</a></li><li><a href="index.html#vote">Voter</a></li></ul></div>
+      <div><h4>Royaume</h4><ul><li><a href="boutique.html">Boutique</a></li><li><a href="regles.html">Règles</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Discord</a></li></ul></div>
+    </div>
+    <div class="pied-bas"><span>© Valdoria</span><span>Non affilié à Mojang ni Microsoft.</span></div>
   </div>
 </footer>
 
-<script src="script.js?v=3"></script>
+<div class="toast" id="toast" role="status">Copié !</div>
+<script src="script.js?v=4"></script>
 </body>
 </html>

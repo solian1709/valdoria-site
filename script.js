@@ -81,41 +81,50 @@ document.documentElement.classList.add("js-ok");
   }), { threshold: .12 });
   const observer = () => $$(".apparait:not(.vu), .mots:not(.vu)").forEach((el) => vus.observe(el));
   observer();
-  addEventListener("valdoria:nouveau", () => { observer(); brancherInclinaison(); });
+  addEventListener("valdoria:nouveau", observer);
 
-  // ---------- cartes : reflet et inclinaison 3D ----------
+  // ---------- reflet qui suit la souris ----------
   document.addEventListener("pointermove", (e) => {
-    const c = e.target.closest && e.target.closest(".carte");
+    const c = e.target.closest && e.target.closest(".carte, .panneau");
     if (!c) return;
     const r = c.getBoundingClientRect();
     c.style.setProperty("--mx", (e.clientX - r.left) + "px");
     c.style.setProperty("--my", (e.clientY - r.top) + "px");
   }, { passive: true });
 
-  function brancherInclinaison() {
-    if (reduit || tactile) return;
-    $$(".incline:not([data-incl])").forEach((c) => {
-      c.dataset.incl = 1;
-      c.addEventListener("pointermove", (e) => {
-        const r = c.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        c.style.transform = "perspective(900px) rotateX(" + (-y * 7) + "deg) rotateY(" + (x * 9) + "deg) translateY(-4px)";
-      });
-      c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+  // ---------- braises dorées ----------
+  $$(".braises").forEach((cv) => {
+    if (reduit) return;
+    const ctx = cv.getContext("2d");
+    let w, h, parts = [];
+    const nouvelle = (partout) => ({
+      x: Math.random() * w, y: partout ? Math.random() * h : h + 10,
+      r: Math.random() * 1.6 + .4, v: Math.random() * .35 + .12,
+      d: Math.random() * Math.PI * 2, a: Math.random() * .6 + .25,
     });
-  }
-  brancherInclinaison();
-
-  // ---------- boutons magnétiques ----------
-  if (!reduit && !tactile) {
-    $$(".bouton-or, .nav .jouer a").forEach((b) => {
-      b.addEventListener("pointermove", (e) => {
-        const r = b.getBoundingClientRect();
-        b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18) + "px " + ((e.clientY - r.top - r.height / 2) * 0.25) + "px";
+    const taille = () => {
+      const r = devicePixelRatio > 1 ? 1.5 : 1;
+      w = cv.clientWidth; h = cv.clientHeight; cv.width = w * r; cv.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      parts = Array.from({ length: Math.round(Math.min(90, w * h / 16000)) }, () => nouvelle(true));
+    };
+    addEventListener("resize", taille); taille();
+    let visible = true;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
+    const anim = (t) => {
+      requestAnimationFrame(anim);
+      if (!visible || document.hidden) return;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#f1d78f"; ctx.shadowColor = "#d6b25e"; ctx.shadowBlur = 8;
+      parts.forEach((p, i) => {
+        p.y -= p.v; p.x += Math.sin(t / 1800 + p.d) * .25;
+        if (p.y < -10) parts[i] = nouvelle(false);
+        const vie = Math.min(1, p.y / (h * .35));
+        ctx.globalAlpha = Math.max(0, p.a * vie * (.65 + .35 * Math.sin(t / 400 + p.d)));
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       });
-      b.addEventListener("pointerleave", () => { b.style.translate = ""; });
-    });
-  }
+    };
+    requestAnimationFrame(anim);
+  });
 
   // ---------- compteurs ----------
   const compter = (el, fin) => {

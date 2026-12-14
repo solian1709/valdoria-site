@@ -9,17 +9,16 @@
   <meta property="og:description" content="Serveur Minecraft skyblock français, Java et Bedrock. Rejoins le royaume : play.valdoria-skyblock.fr">
   <meta property="og:image" content="https://www.valdoria-skyblock.fr/img/logo.png">
   <meta property="og:url" content="https://www.valdoria-skyblock.fr/">
-  <meta name="theme-color" content="#07081a">
+  <meta name="theme-color" content="#05070f">
   <link rel="icon" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-<div class="chargement" aria-hidden="true"><img src="img/logo.png" alt=""></div>
+<div class="chargement" aria-hidden="true"><div><img src="img/logo.png" alt=""><span></span></div></div>
 <div class="progression" aria-hidden="true"></div>
 
 <header class="entete">
@@ -32,22 +31,26 @@
       <li><a href="#vote">Vote</a></li>
       <li><a href="boutique.html">Boutique</a></li>
       <li><a href="regles.html">Règles</a></li>
-      <li class="jouer"><a href="#rejoindre">Jouer</a></li>
+      <li class="jouer"><a class="bouton bouton-or" href="#rejoindre">Jouer</a></li>
     </ul>
   </div>
 </header>
 
 <main>
 
-  <!-- Accueil 3D -->
+  <!-- Héros -->
   <div class="heros">
-    <canvas id="scene3d" aria-hidden="true"></canvas>
+    <div class="ciel" aria-hidden="true"></div>
+    <div class="rayons" aria-hidden="true"></div>
+    <div class="brume" aria-hidden="true"></div>
+    <div class="brume b2" aria-hidden="true"></div>
+    <canvas class="braises" aria-hidden="true"></canvas>
     <div class="conteneur">
       <div class="heros-texte">
-        <span class="puce entre"><b>NOUVEAU</b> Skyblock français · Java &amp; Bedrock</span>
-        <h1 class="entre"><span class="degrade">Valdoria</span></h1>
-        <p class="sous-titre entre">Le royaume des îles</p>
-        <p class="intro entre">Bâtis ton domaine au-dessus des nuages, maîtrise ton métier et inscris ton nom parmi les légendes du royaume.</p>
+        <div class="blason entre"><img src="img/logo.png" width="512" height="512" alt="Blason de Valdoria"></div>
+        <h1 class="entre">Valdoria</h1>
+        <div class="ornement accroche entre"><i></i><span>Le royaume des îles</span><i></i></div>
+        <p class="intro entre">Serveur Minecraft skyblock français, sur Java et Bedrock. Bâtis ton domaine au-dessus des nuages et inscris ton nom parmi les légendes.</p>
         <div class="entre">
           <div class="adresse">
             <span class="etiq">IP</span>
@@ -57,7 +60,7 @@
         </div>
         <div class="actions entre">
           <a class="bouton bouton-or" href="#rejoindre">Jouer maintenant</a>
-          <a class="bouton bouton-verre" href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">
+          <a class="bouton bouton-ligne" href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
             Discord
           </a>
@@ -65,49 +68,30 @@
         <p class="statut entre" id="statut"><span class="pastille"></span><span>Vérification du serveur…</span></p>
       </div>
     </div>
-    <a class="defiler" href="#royaume" aria-label="Défiler"></a>
+    <a class="defiler" href="#royaume">Découvrir</a>
   </div>
 
-  <!-- Ruban -->
-  <div class="ruban" aria-hidden="true">
-    <div class="ruban-piste">
-      <span>Îles volantes</span><span>Six métiers</span><span>Familiers</span><span>Tournois des îles</span><span>Forge royale</span><span>Minerais rares</span><span>Quête du royaume</span><span>Événements</span>
-      <span>Îles volantes</span><span>Six métiers</span><span>Familiers</span><span>Tournois des îles</span><span>Forge royale</span><span>Minerais rares</span><span>Quête du royaume</span><span>Événements</span>
-    </div>
-  </div>
-
-  <!-- Présentation -->
+  <!-- Le royaume -->
   <section id="royaume">
     <div class="conteneur">
-      <div class="entete-section apparait">
-        <span class="surtitre">Le royaume</span>
-        <h2 data-mots>Une aventure skyblock <span class="degrade">pensée de A à Z</span></h2>
-        <p>Menus illustrés, objets uniques, cité royale : chaque détail de Valdoria a été créé pour le serveur.</p>
+      <div class="royaume">
+        <div class="entete-section apparait">
+          <span class="surtitre">Le royaume</span>
+          <h2 data-mots>Une aventure skyblock <span class="or">pensée de A à Z</span></h2>
+          <p>Menus illustrés, objets uniques, cité royale : chaque détail de Valdoria a été créé pour le serveur.</p>
+        </div>
+        <ol class="piliers">
+          <li class="apparait"><h3>Bâtis ton île</h3><p>Pars d'un îlot perdu dans le ciel et fais-en un domaine prospère, seul ou avec tes amis.</p></li>
+          <li class="apparait"><h3>Maîtrise ton art</h3><p>Six métiers à faire grandir, des outils qui évoluent avec toi et des trésors rares à découvrir.</p></li>
+          <li class="apparait"><h3>Règne sur le royaume</h3><p>Tournois, quêtes et événements chaque semaine : grimpe les classements et deviens une légende.</p></li>
+        </ol>
       </div>
 
-      <div class="grille-3">
-        <article class="carte incline atout apparait">
-          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18l-3 7H6z"/><path d="M8 12V7l4-3 4 3v5"/></svg></div>
-          <h3>Bâtis ton île</h3>
-          <p>Pars d'un îlot perdu dans le ciel et fais-en un domaine prospère, seul ou avec tes amis.</p>
-        </article>
-        <article class="carte incline atout apparait" style="--retard:.1s">
-          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 6-9 9H5v-6z"/><path d="m12 6 6 6"/></svg></div>
-          <h3>Maîtrise ton art</h3>
-          <p>Six métiers à faire grandir, des outils qui évoluent avec toi et des trésors rares à découvrir.</p>
-        </article>
-        <article class="carte incline atout apparait" style="--retard:.2s">
-          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18L19 8l-4 4-3-6-3 6-4-4z"/></svg></div>
-          <h3>Règne sur le royaume</h3>
-          <p>Tournois, quêtes et événements chaque semaine : grimpe les classements et deviens une légende.</p>
-        </article>
-      </div>
-
-      <div class="chiffres">
-        <div class="carte incline chiffre apparait"><strong class="degrade" id="nb-en-ligne">—</strong><span>joueurs en ligne</span></div>
-        <div class="carte incline chiffre apparait" style="--retard:.08s"><strong class="degrade" data-compte="6">0</strong><span>métiers</span></div>
-        <div class="carte incline chiffre apparait" style="--retard:.16s"><strong class="degrade" data-compte="100">0</strong><span>niveaux par métier</span></div>
-        <div class="carte incline chiffre apparait" style="--retard:.24s"><strong class="degrade" data-compte="2">0</strong><span>éditions : Java et Bedrock</span></div>
+      <div class="chiffres apparait">
+        <div class="chiffre"><strong id="nb-en-ligne">—</strong><span>joueurs en ligne</span></div>
+        <div class="chiffre"><strong data-compte="6">0</strong><span>métiers</span></div>
+        <div class="chiffre"><strong data-compte="100">0</strong><span>niveaux par métier</span></div>
+        <div class="chiffre"><strong data-compte="2">0</strong><span>éditions · Java et Bedrock</span></div>
       </div>
     </div>
   </section>
@@ -131,11 +115,13 @@
     <div class="conteneur">
       <div class="entete-section apparait">
         <span class="surtitre">Rejoindre</span>
-        <h2 data-mots>Prêt en <span class="degrade">30 secondes</span></h2>
+        <h2 data-mots>Prêt en <span class="or">30 secondes</span></h2>
       </div>
-      <div class="grille-2">
-        <article class="carte incline plateforme apparait">
-          <div class="tete-carte"><div><h3>Java</h3><p class="pour">Ordinateur · dernière version</p></div><span class="badge">PC</span></div>
+      <div class="plateformes">
+        <article class="panneau apparait">
+          <span class="marqueur">Ordinateur</span>
+          <h3>Java</h3>
+          <p class="pour">Dernière version de Minecraft</p>
           <div class="champ"><span>Adresse</span><code>play.valdoria-skyblock.fr</code><button type="button" data-copier="play.valdoria-skyblock.fr">Copier</button></div>
           <ol class="etapes">
             <li>Multijoueur → Ajouter un serveur</li>
@@ -143,8 +129,10 @@
             <li>Accepte le pack de ressources</li>
           </ol>
         </article>
-        <article class="carte incline plateforme apparait" style="--retard:.1s">
-          <div class="tete-carte"><div><h3>Bedrock</h3><p class="pour">Téléphone · tablette · Windows · consoles</p></div><span class="badge">Mobile</span></div>
+        <article class="panneau apparait" style="--retard:.1s">
+          <span class="marqueur">Mobile · consoles · Windows</span>
+          <h3>Bedrock</h3>
+          <p class="pour">Téléphone, tablette, Xbox, PlayStation, Switch</p>
           <div class="champ"><span>Adresse</span><code>play.valdoria-skyblock.fr</code><button type="button" data-copier="play.valdoria-skyblock.fr">Copier</button></div>
           <div class="champ"><span>Port</span><code>41145</code><button type="button" data-copier="41145">Copier</button></div>
           <ol class="etapes">
@@ -161,46 +149,34 @@
     <div class="conteneur">
       <div class="entete-section apparait">
         <span class="surtitre">Soutenir</span>
-        <h2 data-mots>Vote, et le royaume <span class="degrade">te récompense</span></h2>
+        <h2 data-mots>Vote, et le royaume <span class="or">te récompense</span></h2>
         <p>Chaque vote fait connaître Valdoria et te rapporte de l'argent et des clés de caisses en jeu.</p>
       </div>
-      <div class="grille-3">
-        <article class="carte incline vote-carte incline apparait">
-          <span class="num">01</span>
-          <h3>Serveurs-Minecraft.org</h3>
-          <a class="bouton bouton-or" href="https://www.serveurs-minecraft.org/" target="_blank" rel="noopener">Voter</a>
-        </article>
-        <article class="carte incline vote-carte incline apparait" style="--retard:.1s">
-          <span class="num">02</span>
-          <h3>Serveur-Prive.net</h3>
-          <a class="bouton bouton-or" href="https://serveur-prive.net/" target="_blank" rel="noopener">Voter</a>
-        </article>
-        <article class="carte incline vote-carte incline apparait" style="--retard:.2s">
-          <span class="num">03</span>
-          <h3>Top-Serveurs.net</h3>
-          <a class="bouton bouton-or" href="https://top-serveurs.net/minecraft" target="_blank" rel="noopener">Voter</a>
-        </article>
-      </div>
+      <ol class="votes">
+        <li class="apparait"><span class="num">01</span><h3>Serveurs-Minecraft.org</h3><a class="bouton bouton-ligne" href="https://www.serveurs-minecraft.org/" target="_blank" rel="noopener">Voter</a></li>
+        <li class="apparait"><span class="num">02</span><h3>Serveur-Prive.net</h3><a class="bouton bouton-ligne" href="https://serveur-prive.net/" target="_blank" rel="noopener">Voter</a></li>
+        <li class="apparait"><span class="num">03</span><h3>Top-Serveurs.net</h3><a class="bouton bouton-ligne" href="https://top-serveurs.net/minecraft" target="_blank" rel="noopener">Voter</a></li>
+      </ol>
       <p class="note">En jeu : <code>/vote</code></p>
     </div>
   </section>
 
   <!-- Boutique + Discord -->
   <section id="boutique">
-    <div class="conteneur grille-2">
-      <article class="carte bloc boutique incline apparait">
+    <div class="conteneur bannieres">
+      <article class="banniere boutique apparait">
         <div>
-          <span class="etiquette">Boutique</span>
+          <span class="surtitre">Boutique</span>
           <h2>Grades et clés</h2>
           <p>Soutiens le serveur et brille dans tout le royaume avec un grade, ou tente ta chance avec les clés de caisses.</p>
-          <div class="apercu-grades"><span style="color:#4ade80">VIP</span><span style="color:#38bdf8">VIP+</span><span style="color:#c084fc">Élite</span><span style="color:#f5c451">Légende</span></div>
+          <div class="grades-apercu"><span style="color:#5ad19a">VIP</span><span style="color:#5aa9f0">VIP+</span><span style="color:#b08cf0">Élite</span><span style="color:#f1d78f">Légende</span></div>
         </div>
         <a class="bouton bouton-or" href="boutique.html">Voir la boutique</a>
       </article>
-      <article class="carte bloc discord incline apparait" style="--retard:.1s" id="discord">
+      <article class="banniere discord apparait" style="--retard:.1s" id="discord">
         <div>
-          <span class="etiquette">Communauté</span>
-          <h2 data-mots>Le Discord</h2>
+          <span class="surtitre">Communauté</span>
+          <h2>Le Discord</h2>
           <p>Annonces, événements, entraide et nouveautés : tout le royaume s'y retrouve.</p>
         </div>
         <a class="bouton bouton-discord" href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Rejoindre le Discord</a>
@@ -210,13 +186,14 @@
 
   <!-- Appel final -->
   <section class="final">
+    <div class="ciel" aria-hidden="true"></div>
+    <div class="rayons" aria-hidden="true"></div>
+    <canvas class="braises" aria-hidden="true"></canvas>
     <div class="conteneur apparait">
-      <img src="img/logo.png" width="512" height="512" alt="">
-      <h2 data-mots>Le royaume <span class="degrade">t'attend</span></h2>
+      <div class="ornement"><i></i></div>
+      <h2 data-mots>Le royaume <span class="or">t'attend</span></h2>
       <p>Une île, un rêve, une couronne à prendre.</p>
-      <div class="actions">
-        <button class="bouton bouton-or" type="button" data-copier="play.valdoria-skyblock.fr">Copier l'adresse</button>
-      </div>
+      <button class="bouton bouton-or" type="button" data-copier="play.valdoria-skyblock.fr">Copier l'adresse</button>
     </div>
   </section>
 
@@ -224,16 +201,20 @@
 
 <footer class="pied">
   <div class="conteneur">
-    <span>© Valdoria — Non affilié à Mojang ni Microsoft.</span>
-    <nav>
-      <a href="regles.html">Règles</a>
-      <a href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Discord</a>
-    </nav>
+    <div class="pied-grille">
+      <div>
+        <a class="marque" href="#"><img src="img/favicon.png" alt="">VALDORIA</a>
+        <p>Serveur Minecraft skyblock français. Java et Bedrock.</p>
+      </div>
+      <div><h4>Jouer</h4><ul><li><a href="#rejoindre">Rejoindre</a></li><li><a href="#classements">Classements</a></li><li><a href="#vote">Voter</a></li></ul></div>
+      <div><h4>Royaume</h4><ul><li><a href="boutique.html">Boutique</a></li><li><a href="regles.html">Règles</a></li></ul></div>
+      <div><h4>Communauté</h4><ul><li><a href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Discord</a></li></ul></div>
+    </div>
+    <div class="pied-bas"><span>© Valdoria</span><span>Non affilié à Mojang ni Microsoft.</span></div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status">Copié !</div>
-<script src="script.js?v=3"></script>
-<script type="module" src="scene.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

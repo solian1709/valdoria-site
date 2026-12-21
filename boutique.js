@@ -1,14 +1,16 @@
 // Valdoria — boutique
 // ====== À MODIFIER : grades, clés et prix ======
 // lien : adresse de paiement (Tebex...) ; vide = fenêtre « bientôt ».
+// Prix pas encore fixés : la boutique affiche « Pas encore sorti ».
+const BIENTOT = "Pas encore sorti";
 const GRADES = [
-  { id: "vip", nom: "VIP", prix: 4.99, couleur: "#5ad19a", lien: "",
+  { id: "vip", nom: "VIP", couleur: "#5ad19a", lien: "",
     accroche: "Le premier pas dans la noblesse." },
-  { id: "vipplus", nom: "VIP+", prix: 9.99, couleur: "#5aa9f0", lien: "",
+  { id: "vipplus", nom: "VIP+", couleur: "#5aa9f0", lien: "",
     accroche: "Plus de style, plus de couleurs." },
-  { id: "elite", nom: "Élite", prix: 19.99, couleur: "#b08cf0", lien: "", populaire: true,
+  { id: "elite", nom: "Élite", couleur: "#b08cf0", lien: "", populaire: true,
     accroche: "On te remarque de loin." },
-  { id: "legende", nom: "Légende", prix: 34.99, couleur: "#f1d78f", lien: "",
+  { id: "legende", nom: "Légende", couleur: "#f1d78f", lien: "",
     accroche: "Le prestige absolu du royaume." },
 ];
 
@@ -30,24 +32,27 @@ const AVANTAGES = [
 
 const CLES = [
   { id: "commune", nom: "Clé du paysan", coffre: "Coffre du paysan", couleur: "#c9ced8",
-    desc: "Argent, blocs précieux et bouteilles d'expérience.", packs: [[1, 0.99], [5, 3.99], [10, 6.99]], lien: "" },
+    desc: "Argent, livres d'enchantement, spawners, buissons de fer et d'or, cosmétiques.", lien: "" },
   { id: "rare", nom: "Clé du chevalier", coffre: "Coffre du chevalier", couleur: "#5aa9f0",
-    desc: "Spawners, minions et entonnoirs de chunk.", packs: [[1, 1.99], [5, 7.99], [10, 13.99]], lien: "", populaire: true },
+    desc: "Spawners de blaze et d'enderman, buisson de diamant, foreuse, carrière, livres II et III.", lien: "", populaire: true },
   { id: "royale", nom: "Clé du roi", coffre: "Coffre du roi", couleur: "#f1d78f",
-    desc: "Les lots les plus rares du royaume.", packs: [[1, 3.99], [5, 15.99], [10, 27.99]], lien: "" },
+    desc: "Golems de fer, cristaux, ailes et capes, skins d'épée, phare et foreuse III.", lien: "" },
+  { id: "noelplus", nom: "Clé de Noël+", coffre: "Coffre de Noël+", couleur: "#ffc83c", badge: "Édition Noël",
+    desc: "Grades VIP et VIP+ (30 jours), armure de Noël, ailes et cape de givre, skins d'outils, jusqu'à 750 M$.", lien: "" },
+  { id: "ultime", nom: "Clé ultime", coffre: "Coffre ultime", couleur: "#b05cff", badge: "Exclusif boutique",
+    desc: "Grades VIP et VIP+ (30 jours), jusqu'à 2 milliards $, cristaux, ailes et capes de dragon, cosmétiques des enchères.", lien: "" },
 ];
 // =================================================
 
 const CLE_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><g transform="rotate(-45 32 32)"><circle cx="14" cy="32" r="10"/><circle cx="14" cy="32" r="3.5"/><path d="M24 32h32M50 32v9M43 32v6" stroke-linecap="square"/></g></svg>';
 
 (() => {
-  const euros = (p) => p.toFixed(2).replace(".", ",") + " €";
   const fenetre = document.getElementById("fenetre");
 
   function acheter(nom, prix, lien) {
     if (lien) { window.open(lien, "_blank", "noopener"); return; }
     document.getElementById("fenetre-titre").textContent = nom;
-    document.getElementById("fenetre-prix").textContent = prix;
+    document.getElementById("fenetre-prix").textContent = BIENTOT;
     fenetre.showModal();
   }
   fenetre.addEventListener("click", (e) => { if (e.target === fenetre) fenetre.close(); });
@@ -67,13 +72,13 @@ const CLE_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stro
       (g.populaire ? '<span class="ruban-pop">Le plus choisi</span>' : "") +
       '<div class="carte-tete"><b>' + g.nom + "</b></div>" +
       '<p class="accroche">' + g.accroche + "</p>" +
-      '<p class="prix"><strong>' + euros(g.prix).replace(" €", "") + '</strong><span>€ · à vie</span></p>' +
+      '<p class="prix bientot"><strong>' + BIENTOT + '</strong></p>' +
       '<ul class="avantages">' + points + "</ul>";
     const b = document.createElement("button");
     b.type = "button";
     b.className = "bouton " + (g.populaire ? "bouton-or" : "bouton-ligne");
-    b.textContent = "Obtenir " + g.nom;
-    b.addEventListener("click", () => acheter("Grade " + g.nom, euros(g.prix) + " · à vie", g.lien));
+    b.textContent = "Bientôt disponible";
+    b.addEventListener("click", () => acheter("Grade " + g.nom, "", g.lien));
     a.append(b);
     liste.append(a);
   });
@@ -85,7 +90,7 @@ const CLE_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stro
     html += "<tr><td>" + av[0] + "</td>" + av.slice(1).map((v) =>
       "<td>" + (v === true ? '<span class="oui">✓</span>' : v === false ? '<span class="non">—</span>' : v) + "</td>").join("") + "</tr>";
   });
-  html += '<tr class="ligne-prix"><td>Prix</td>' + GRADES.map((g) => "<td>" + euros(g.prix) + "</td>").join("") + "</tr></tbody>";
+  html += '<tr class="ligne-prix"><td>Prix</td>' + GRADES.map(() => "<td>" + BIENTOT + "</td>").join("") + "</tr></tbody>";
   table.innerHTML = html;
 
   // ---------- clés ----------
@@ -96,39 +101,19 @@ const CLE_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stro
     a.style.setProperty("--retard", i * 0.08 + "s");
     a.style.setProperty("--g", c.couleur);
     a.innerHTML =
-      (c.populaire ? '<span class="ruban-pop">Populaire</span>' : "") +
+      (c.populaire || c.badge ? '<span class="ruban-pop">' + (c.badge || "Populaire") + "</span>" : "") +
       '<div class="carte-tete">' + CLE_SVG + '</div>' +
       "<h3>" + c.nom + "</h3>" +
       '<p class="accroche">Ouvre le ' + c.coffre + ". " + c.desc + "</p>";
-    const packs = document.createElement("div");
-    packs.className = "packs";
-    packs.setAttribute("role", "radiogroup");
-    let choix = 1;
     const prix = document.createElement("p");
-    prix.className = "prix";
-    const maj = () => {
-      const [n, p] = c.packs[choix];
-      const unite = c.packs[0][1] * n;
-      prix.innerHTML = "<strong>" + euros(p).replace(" €", "") + "</strong><span>€ · " + n + " clé" + (n > 1 ? "s" : "") + "</span>" +
-        (p < unite ? ' <em class="remise">-' + Math.round((1 - p / unite) * 100) + " %</em>" : "");
-      packs.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-checked", k === choix));
-    };
-    c.packs.forEach(([n], k) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.setAttribute("role", "radio"); b.textContent = "×" + n;
-      b.addEventListener("click", () => { choix = k; maj(); });
-      packs.append(b);
-    });
-    maj();
+    prix.className = "prix bientot";
+    prix.innerHTML = "<strong>" + BIENTOT + "</strong>";
     const b = document.createElement("button");
     b.type = "button";
     b.className = "bouton " + (c.populaire ? "bouton-or" : "bouton-ligne");
-    b.textContent = "Acheter";
-    b.addEventListener("click", () => {
-      const [n, p] = c.packs[choix];
-      acheter(n + " × " + c.nom, euros(p), c.lien);
-    });
-    a.append(packs, prix, b);
+    b.textContent = "Bientôt disponible";
+    b.addEventListener("click", () => acheter(c.nom, "", c.lien));
+    a.append(prix, b);
     lc.append(a);
   });
 

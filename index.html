@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Valdoria — Serveur Minecraft Skyblock</title>
-  <meta name="description" content="Valdoria, le royaume des îles : serveur Minecraft skyblock français, Java et Bedrock. Adresse : play.valdoria-skyblock.fr">
+  <meta name="description" content="Valdoria, le royaume des îles : serveur Minecraft skyblock français, Java et Bedrock. Java : play.valdoria-skyblock.fr · Bedrock : port 41145.">
   <meta property="og:title" content="Valdoria — Le royaume des îles">
-  <meta property="og:description" content="Serveur Minecraft skyblock français, Java et Bedrock. Rejoins le royaume : play.valdoria-skyblock.fr">
+  <meta property="og:description" content="Serveur Minecraft skyblock français, Java et Bedrock. Java : play.valdoria-skyblock.fr · Bedrock : port 41145.">
   <meta property="og:image" content="https://www.valdoria-skyblock.fr/img/logo.png">
   <meta property="og:url" content="https://www.valdoria-skyblock.fr/">
   <meta name="theme-color" content="#05070f">
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="chargement" aria-hidden="true"><div><img src="img/logo.png" alt=""><span></span></div></div>
@@ -52,10 +52,17 @@
         <div class="ornement accroche entre"><i></i><span>Le royaume des îles</span><i></i></div>
         <p class="intro entre">Serveur Minecraft skyblock français, sur Java et Bedrock. Bâtis ton domaine au-dessus des nuages et inscris ton nom parmi les légendes.</p>
         <div class="entre">
-          <div class="adresse">
-            <span class="etiq">IP</span>
-            <code>play.valdoria-skyblock.fr</code>
-            <button type="button" data-copier="play.valdoria-skyblock.fr">Copier</button>
+          <div class="adresses">
+            <div class="adresse">
+              <span class="etiq">Java</span>
+              <code>play.valdoria-skyblock.fr</code>
+              <button type="button" data-copier="play.valdoria-skyblock.fr">Copier</button>
+            </div>
+            <div class="adresse">
+              <span class="etiq">Bedrock</span>
+              <code>Port 41145</code>
+              <button type="button" data-copier="41145">Copier</button>
+            </div>
           </div>
         </div>
         <div class="actions entre">
@@ -157,7 +164,7 @@
         <li class="apparait"><span class="num">02</span><h3>Serveur-Prive.net</h3><a class="bouton bouton-ligne" href="https://serveur-prive.net/minecraft/valdoria-skyblock/vote" target="_blank" rel="noopener">Voter</a></li>
         <li class="apparait"><span class="num">03</span><h3>Top-Serveurs.net</h3><a class="bouton bouton-ligne" href="https://top-serveurs.net/minecraft/vote/valdoria-6b29706176bbd" target="_blank" rel="noopener">Voter</a></li>
       </ol>
-      <p class="note">En jeu : <code>/vote</code></p>
+      <p class="note">Vote sur les trois sites, puis tape <code>/vote</code> en jeu : ta récompense arrive toute seule dans les minutes qui suivent. Un vote possible toutes les 1 h 30 à 3 h selon le site.</p>
     </div>
   </section>
 
@@ -168,7 +175,7 @@
         <div>
           <span class="surtitre">Boutique</span>
           <h2>Grades et clés</h2>
-          <p>Soutiens le serveur et brille dans tout le royaume avec un grade, ou tente ta chance avec les clés de caisses.</p>
+          <p>Soutiens le serveur et brille dans tout le royaume avec un grade, ou tente ta chance avec les clés de caisses, dont les clés Noël+ et Ultime.</p>
           <div class="grades-apercu"><span style="color:#5ad19a">VIP</span><span style="color:#5aa9f0">VIP+</span><span style="color:#b08cf0">Élite</span><span style="color:#f1d78f">Légende</span></div>
         </div>
         <a class="bouton bouton-or" href="boutique.html">Voir la boutique</a>
@@ -193,7 +200,10 @@
       <div class="ornement"><i></i></div>
       <h2 data-mots>Le royaume <span class="or">t'attend</span></h2>
       <p>Une île, un rêve, une couronne à prendre.</p>
-      <button class="bouton bouton-or" type="button" data-copier="play.valdoria-skyblock.fr">Copier l'adresse</button>
+      <div class="actions centre">
+        <button class="bouton bouton-or" type="button" data-copier="play.valdoria-skyblock.fr">Copier l'adresse</button>
+        <button class="bouton bouton-ligne" type="button" data-copier="41145">Port Bedrock · 41145</button>
+      </div>
     </div>
   </section>
 
@@ -204,17 +214,21 @@
     <div class="pied-grille">
       <div>
         <a class="marque" href="#"><img src="img/favicon.png" alt="">VALDORIA</a>
-        <p>Serveur Minecraft skyblock français. Java et Bedrock.</p>
+        <p>Serveur Minecraft skyblock français, sur Java et Bedrock.</p>
+        <dl class="pied-adresses">
+          <div><dt>Java</dt><dd><code>play.valdoria-skyblock.fr</code></dd></div>
+          <div><dt>Bedrock</dt><dd><code>play.valdoria-skyblock.fr</code> · port <code>41145</code></dd></div>
+        </dl>
       </div>
-      <div><h4>Jouer</h4><ul><li><a href="#rejoindre">Rejoindre</a></li><li><a href="#classements">Classements</a></li><li><a href="#vote">Voter</a></li></ul></div>
-      <div><h4>Royaume</h4><ul><li><a href="boutique.html">Boutique</a></li><li><a href="regles.html">Règles</a></li></ul></div>
-      <div><h4>Communauté</h4><ul><li><a href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Discord</a></li></ul></div>
+      <div><h4>Jouer</h4><ul><li><a href="#rejoindre">Rejoindre</a></li><li><a href="#classements">Classements</a></li><li><a href="regles.html">Règlement</a></li></ul></div>
+      <div><h4>Voter</h4><ul><li><a href="http://www.serveurs-minecraft.org/vote.php?id=64193" target="_blank" rel="noopener">Serveurs-Minecraft.org</a></li><li><a href="https://serveur-prive.net/minecraft/valdoria-skyblock/vote" target="_blank" rel="noopener">Serveur-Prive.net</a></li><li><a href="https://top-serveurs.net/minecraft/vote/valdoria-6b29706176bbd" target="_blank" rel="noopener">Top-Serveurs.net</a></li></ul></div>
+      <div><h4>Royaume</h4><ul><li><a href="boutique.html">Boutique</a></li><li><a href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Discord</a></li><li><a href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Support</a></li></ul></div>
     </div>
-    <div class="pied-bas"><span>© Valdoria</span><span>Référencé sur <a href="http://www.serveurs-minecraft.org/">Serveur Minecraft</a></span><span>Non affilié à Mojang ni Microsoft.</span></div>
+    <div class="pied-bas"><span>© 2026 Valdoria. Tous droits réservés.</span><span>Référencé sur <a href="http://www.serveurs-minecraft.org/">Serveur Minecraft</a></span><span>Non affilié à Mojang Studios ni à Microsoft.</span></div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status">Copié !</div>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

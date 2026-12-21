@@ -299,6 +299,15 @@ section + section { border-top: 1px solid var(--ligne-2); }
 .pied ul { list-style: none; display: grid; gap: 10px; }
 .pied a { transition: color .3s; }
 .pied a:hover { color: var(--or); }
+.prix.bientot strong { font-size: 1.15rem; letter-spacing: .12em; text-transform: uppercase; color: var(--or); }
+.pied-adresses { display: grid; gap: 8px; margin-top: 18px; font-size: .82rem; }
+.pied-adresses div { display: flex; gap: 10px; align-items: baseline; }
+.pied-adresses dt { min-width: 62px; font: 600 .64rem/1 var(--corps); letter-spacing: .2em; text-transform: uppercase; color: var(--or); }
+.pied-adresses dd { margin: 0; }
+.pied-adresses code { color: var(--ivoire); }
+.adresses { display: inline-grid; gap: 10px; }
+.adresses .adresse .etiq { min-width: 96px; }
+.final .actions.centre { justify-content: center; }
 .pied-bas { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--ligne-2); font-size: .8rem; }
 
 .toast { position: fixed; left: 50%; bottom: 30px; z-index: 90; translate: -50% 20px; padding: 14px 24px; background: var(--or); color: #1a1406; font: 600 .75rem/1 var(--corps); letter-spacing: .2em; text-transform: uppercase; opacity: 0; transition: opacity .3s, translate .3s; pointer-events: none; }
@@ -360,7 +369,9 @@ tbody tr:hover { background: rgba(214,178,94,.04); }
 .oui { color: var(--vert); } .non { color: #3d4152; }
 .ligne-prix td { font: 600 1rem/1 var(--titre); color: var(--or-clair); border-bottom: 0; }
 
-.cles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.cles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
+.cles > * { grid-column: span 2; }
+.cles > :nth-child(n+4) { grid-column: span 3; }
 .cle .carte-tete { height: 190px; }
 .cle .carte-tete svg { position: relative; width: 96px; height: 96px; color: var(--g); filter: drop-shadow(0 0 22px color-mix(in srgb, var(--g) 60%, transparent)); animation: flotte 5s ease-in-out infinite; }
 .cle h3 { font-size: 1.4rem; }
@@ -415,6 +426,7 @@ tbody tr:hover { background: rgba(214,178,94,.04); }
   .nav li a:not(.bouton) { display: block; padding: 18px 0; border-bottom: 1px solid var(--ligne-2); }
   .nav .jouer { margin-top: 20px; } .nav .jouer a { width: 100%; }
   .plateformes, .bannieres, .cles, .garanties { grid-template-columns: 1fr; }
+  .cles > *, .cles > :nth-child(n+4) { grid-column: auto; }
   .garanties div + div { border-left: 0; border-top: 1px solid var(--ligne-2); }
   .chiffres { grid-template-columns: 1fr 1fr; }
   .chiffre:nth-child(3) { border-left: 0; }
@@ -430,7 +442,7 @@ tbody tr:hover { background: rgba(214,178,94,.04); }
   .marche .nom { font-size: .85rem; } .marche .valeur { font-size: .75rem; }
   .suite li { grid-template-columns: 30px 28px minmax(0, 1fr) auto; gap: 10px; padding: 13px 10px; font-size: .9rem; }
   .panneau, .banniere { padding: 32px 24px; }
-  .adresse { width: 100%; } .adresse code { flex: 1; min-width: 0; padding: 15px 12px; font-size: .88rem; overflow-wrap: anywhere; }
+  .adresses, .adresse { width: 100%; } .adresse code { flex: 1; min-width: 0; padding: 15px 12px; font-size: .88rem; overflow-wrap: anywhere; }
   .adresse .etiq { padding: 0 12px; } .adresse button { padding: 0 14px; }
   .votes li { grid-template-columns: 46px 1fr; } .votes .bouton { grid-column: 1 / -1; }
   .regle { grid-template-columns: 1fr; gap: 10px; }

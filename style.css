@@ -457,3 +457,38 @@ tbody tr:hover { background: rgba(214,178,94,.04); }
   .js-ok .apparait, .js-ok .entre { opacity: 1; transform: none; }
   .js-ok .mots .mot > span { transform: none; }
 }
+
+/* ---------- Mon compte ---------- */
+.page-heros.petit { padding-bottom: 70px; }
+.compte { max-width: 620px; margin: 0 auto; padding-bottom: 120px; }
+.compte-attente { text-align: center; color: var(--doux); }
+.compte-carte h2 { font-size: 1.7rem; margin: 12px 0 6px; }
+.compte-onglets { display: grid; grid-template-columns: 1fr 1fr; margin: -44px -44px 32px; border-bottom: 1px solid var(--ligne); }
+.compte-onglets button { padding: 18px; font: 600 .72rem/1 var(--corps); letter-spacing: .2em; text-transform: uppercase; color: var(--doux); transition: color .3s, background .3s; }
+.compte-onglets button[aria-selected="true"] { color: var(--or); background: rgba(214,178,94,.07); box-shadow: inset 0 -2px 0 var(--or); }
+.saisie { display: grid; gap: 8px; margin-bottom: 18px; }
+.saisie span { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--doux); }
+.saisie input, .lier input { width: 100%; padding: 14px 16px; background: rgba(5,7,15,.6); border: 1px solid var(--ligne); color: var(--ivoire); font: 500 1rem/1.2 var(--corps); outline: none; transition: border-color .3s; }
+.saisie input:focus, .lier input:focus { border-color: var(--or); }
+.case { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; font-size: .9rem; }
+.case input { margin-top: 4px; accent-color: var(--or); }
+.compte-carte form .bouton { width: 100%; justify-content: center; }
+.compte-erreur { min-height: 1.4em; margin: 0 0 12px; color: #ff8f8f; font-size: .9rem; }
+.compte-erreur:empty { min-height: 0; margin: 0; }
+.compte-aide { margin-top: 18px; color: var(--doux); font-size: .88rem; }
+.lien { color: var(--or); text-decoration: underline; font: inherit; }
+.lier { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin: 28px 0 12px; }
+.lier input { text-align: center; font: 600 1.4rem/1 var(--titre); letter-spacing: .4em; text-transform: uppercase; }
+.compte-carte .lier .bouton { width: auto; }
+.profil-tete { display: flex; gap: 24px; align-items: center; }
+.profil-tete img { image-rendering: pixelated; box-shadow: 0 0 0 1px var(--ligne), 0 18px 40px rgba(0,0,0,.5); }
+.profil-tete .compte-aide { margin-top: 0; }
+.panneau .profil-titre { font-size: 1.05rem; margin: 34px 0 12px; letter-spacing: .08em; }
+.profil-rangs { list-style: none; display: grid; gap: 8px; }
+.profil-rangs li:not(.compte-aide) { display: flex; justify-content: space-between; padding: 12px 16px; border: 1px solid var(--ligne-2); }
+.profil-rangs b { color: var(--or); font-family: var(--titre); }
+.actions.gauche { justify-content: flex-start; margin-top: 28px; }
+@media (max-width: 600px) {
+  .compte-onglets { margin: -32px -24px 26px; }
+  .profil-tete { flex-direction: column; text-align: center; }
+}

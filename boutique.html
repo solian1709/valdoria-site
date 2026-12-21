@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boutique — Valdoria</title>
-  <meta name="description" content="Boutique officielle de Valdoria : grades et clés de caisses (paysan, chevalier, roi, Noël+, Ultime). Java : play.valdoria-skyblock.fr · Bedrock : port 41145.">
+  <meta name="description" content="Boutique officielle de Valdoria : points boutique, de 500 à 12 000 PB. Java : play.valdoria-skyblock.fr · Bedrock : port 41145.">
   <meta property="og:title" content="Boutique — Valdoria">
   <meta property="og:image" content="https://www.valdoria-skyblock.fr/img/logo.png">
   <meta name="theme-color" content="#05070f">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <div class="chargement" aria-hidden="true"><div><img src="img/logo.png" alt=""><span></span></div></div>
@@ -44,7 +44,7 @@
     <div class="conteneur">
       <div class="centre entre"><span class="surtitre">Boutique officielle</span></div>
       <h1 class="entre">Le trésor <span class="or">royal</span></h1>
-      <p class="entre">Grades et clés pour soutenir Valdoria. Chaque achat aide à faire tourner le serveur et à créer les prochaines nouveautés.</p>
+      <p class="entre">Des points boutique pour soutenir Valdoria. Chaque achat aide à faire tourner le serveur et à créer les prochaines nouveautés.</p>
     </div>
   </div>
 
@@ -54,36 +54,14 @@
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.3 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg><p><strong>Pas de pay-to-win</strong><span>Avantages de confort et de style</span></p></div>
   </div>
 
-  <nav class="onglets" aria-label="Catégories">
-    <a href="#grades">Grades</a>
-    <a href="#cles">Clés de caisses</a>
-    <a href="#faq">Questions</a>
-  </nav>
-
-  <section id="grades">
+  <section id="points">
     <div class="conteneur">
       <div class="entete-section centre apparait">
-        <span class="surtitre">Grades</span>
-        <h2 data-mots>Choisis ton rang</h2>
-        <p>Les grades arrivent bientôt. Leurs avantages se cumuleront avec les rangs gagnés en jeu.</p>
+        <span class="surtitre">Points boutique</span>
+        <h2 data-mots>Choisis ton offre</h2>
+        <p>Plus l'offre est grande, plus tu gagnes de points en bonus.</p>
       </div>
-      <div class="grades" id="liste-grades"></div>
-
-      <div class="comparatif apparait">
-        <h3>Comparer les grades</h3>
-        <div class="tableau-defile"><table id="table-grades"></table></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="cles">
-    <div class="conteneur">
-      <div class="entete-section centre apparait">
-        <span class="surtitre">Clés de caisses</span>
-        <h2 data-mots>Tente ta chance</h2>
-        <p>Ouvre les coffres au spawn et découvre leur roulette animée. La vente des clés ouvre bientôt.</p>
-      </div>
-      <div class="cles" id="liste-cles"></div>
+      <div class="points" id="liste-points"></div>
     </div>
   </section>
 
@@ -98,7 +76,6 @@
         <details><summary>Quand vais-je recevoir mon achat ?</summary><p>Automatiquement, en quelques minutes, dès ta prochaine connexion au serveur. Pense à bien écrire ton pseudo.</p></details>
         <details><summary>Quels moyens de paiement ?</summary><p>Carte bancaire et PayPal, via une plateforme de paiement sécurisée. Valdoria ne voit jamais tes informations bancaires.</p></details>
                 <details><summary>Je n'ai pas reçu mon achat, que faire ?</summary><p>Ouvre un ticket sur le Discord avec ton pseudo et le reçu de paiement : le staff s'en occupe rapidement.</p></details>
-        <details><summary>Où ouvrir mes clés ?</summary><p>Au spawn : les coffres du paysan, du chevalier et du roi sont à gauche de l'arrivée, ceux de Noël et Noël+ sur la place de Noël, et le Coffre ultime au pied du palais. Fais un clic droit sur le coffre, clé en main.</p></details>
         <details><summary>Je suis mineur, puis-je acheter ?</summary><p>Demande l'accord d'un parent avant tout achat.</p></details>
       </div>
     </div>
@@ -128,7 +105,7 @@
   <form method="dialog" class="fenetre-corps">
     <button class="fermer" value="fermer" aria-label="Fermer">×</button>
     <span class="etiquette">Bientôt</span>
-    <h3 id="fenetre-titre">VIP</h3>
+    <h3 id="fenetre-titre">Points boutique</h3>
     <p class="fenetre-prix" id="fenetre-prix"></p>
     <p>Le paiement en ligne ouvre très bientôt. Rejoins le Discord pour être prévenu dès l'ouverture.</p>
     <a class="bouton bouton-discord" href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Être prévenu sur Discord</a>
@@ -137,6 +114,6 @@
 
 <div class="toast" id="toast" role="status">Copié !</div>
 <script src="script.js?v=6"></script>
-<script src="boutique.js?v=7"></script>
+<script src="boutique.js?v=8"></script>
 </body>
 </html>

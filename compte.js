@@ -6,8 +6,24 @@ const CLASSEMENTS = "https://raw.githubusercontent.com/solian1709/valdoria-site/
 
 (() => {
   const $ = (s) => document.querySelector(s);
-  const vues = ["#vue-chargement", "#vue-connexion", "#vue-lier", "#vue-profil"];
-  const montrer = (v) => vues.forEach((id) => { $(id).hidden = id !== v; });
+  const vues = ["#vue-chargement", "#vue-connexion", "#vue-lier", "#vue-profil", "#vue-vote"];
+  // compte.html?vote : arrivée depuis /vote en jeu → connexion proposée, puis les liens de vote
+  const VOTE = new URLSearchParams(location.search).has("vote");
+  if (VOTE) {
+    document.title = "Voter — Valdoria";
+    document.querySelector(".page-heros h1").innerHTML = 'Voter pour <span class="or">Valdoria</span>';
+    document.querySelector(".page-heros p").textContent = "Connecte-toi à ton compte, puis vote sur les 3 sites : chaque vote te rapporte 2 500 $ et une clé vote en jeu.";
+  }
+  const montrer = (v) => {
+    vues.forEach((id) => { $(id).hidden = id !== v; });
+    $("#bandeau-vote").hidden = !(VOTE && v === "#vue-connexion");
+  };
+  $("#voter-sans-compte").addEventListener("click", (e) => {
+    e.preventDefault();
+    $("#vote-pour").textContent = "Voter sans compte";
+    $("#vote-pied").innerHTML = '<a class="lien" href="compte.html?vote">Me connecter pour relier mes votes</a>';
+    montrer("#vue-vote");
+  });
 
   if (!window.supabase) {
     $("#vue-chargement").textContent = "Le service des comptes est injoignable. Réessaie dans un instant.";
@@ -116,6 +132,11 @@ const CLASSEMENTS = "https://raw.githubusercontent.com/solian1709/valdoria-site/
     $("#profil-tete").src = "https://mc-heads.net/avatar/" + encodeURIComponent(p.pseudo) + "/96";
     $("#profil-tete").alt = p.pseudo;
     $("#profil-date").textContent = "Relié le " + new Date(p.lie_le).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    if (VOTE) {
+      $("#vote-pour").textContent = "Connecté : " + p.pseudo;
+      montrer("#vue-vote");
+      return;
+    }
     montrer("#vue-profil");
     rangs(p.pseudo);
   }

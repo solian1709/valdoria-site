@@ -492,3 +492,12 @@ tbody tr:hover { background: rgba(214,178,94,.04); }
   .compte-onglets { margin: -32px -24px 26px; }
   .profil-tete { flex-direction: column; text-align: center; }
 }
+
+.vote-bandeau { display: grid; gap: 6px; margin-bottom: 18px; padding: 18px 22px; border: 1px solid var(--or); background: rgba(214,178,94,.08); }
+.vote-bandeau strong { font: 600 1.05rem/1.2 var(--titre); color: var(--or); letter-spacing: .04em; }
+.vote-bandeau span { color: var(--texte); font-size: .92rem; }
+.vote-bandeau .lien { justify-self: start; font-size: .85rem; }
+.votes-compte { list-style: none; display: grid; gap: 12px; margin: 24px 0 6px; }
+.votes-compte li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.votes-compte .bouton { justify-content: center; }
+.votes-compte small { min-width: 104px; color: var(--doux); font-size: .8rem; }

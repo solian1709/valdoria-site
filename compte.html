@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div class="chargement" aria-hidden="true"><div><img src="img/logo.png" alt=""><span></span></div></div>
@@ -50,6 +50,11 @@
     <p class="compte-attente" id="vue-chargement">Chargement…</p>
 
     <!-- non connecté -->
+    <div class="vote-bandeau" id="bandeau-vote" hidden>
+      <strong>Connecte-toi pour voter</strong>
+      <span>Ton compte relie tes votes à ton pseudo. Pas encore de compte ? Crée-le en 30 secondes.</span>
+      <a class="lien" href="#" id="voter-sans-compte">Voter sans compte</a>
+    </div>
     <article class="panneau compte-carte" id="vue-connexion" hidden>
       <div class="compte-onglets" role="tablist">
         <button type="button" role="tab" data-mode="connexion" aria-selected="true">Se connecter</button>
@@ -83,6 +88,19 @@
       <p class="compte-aide">Connecté avec <b class="email"></b> · <button type="button" class="lien deconnexion">Se déconnecter</button></p>
     </article>
 
+    <!-- vote (connecté et relié, ou sans compte) -->
+    <article class="panneau compte-carte" id="vue-vote" hidden>
+      <span class="marqueur" id="vote-pour">Voter</span>
+      <h2>Vote pour Valdoria</h2>
+      <p class="compte-aide">Vote sur les 3 sites avec la même connexion internet que ton jeu, puis tape <code>/vote verifier</code> en jeu : 2 500 $ et une clé vote par site.</p>
+      <ol class="votes-compte">
+        <li><a class="bouton bouton-or" href="http://www.serveurs-minecraft.org/vote.php?id=64193" target="_blank" rel="noopener">Serveurs-Minecraft.org</a><small>toutes les 3 h</small></li>
+        <li><a class="bouton bouton-or" href="https://serveur-prive.net/minecraft/valdoria-skyblock/vote" target="_blank" rel="noopener">Serveur-Prive.net</a><small>toutes les 1 h 30</small></li>
+        <li><a class="bouton bouton-or" href="https://top-serveurs.net/minecraft/vote/valdoria-6b29706176bbd" target="_blank" rel="noopener">Top-Serveurs.net</a><small>toutes les 2 h</small></li>
+      </ol>
+      <p class="compte-aide" id="vote-pied"><a class="lien" href="compte.html">Voir mon profil</a></p>
+    </article>
+
     <!-- connecté et relié -->
     <article class="panneau compte-carte" id="vue-profil" hidden>
       <div class="profil-tete">
@@ -96,7 +114,7 @@
       <h3 class="profil-titre">Tes classements</h3>
       <ul class="profil-rangs" id="profil-rangs"><li class="compte-aide">Chargement…</li></ul>
       <div class="actions gauche">
-        <a class="bouton bouton-ligne" href="index.html#vote">Voter</a>
+        <a class="bouton bouton-ligne" href="compte.html?vote">Voter</a>
         <button type="button" class="bouton bouton-ligne" id="changer-pseudo">Relier un autre pseudo</button>
       </div>
       <p class="compte-aide">Connecté avec <b class="email"></b> · <button type="button" class="lien deconnexion">Se déconnecter</button></p>
@@ -126,6 +144,6 @@
 <div class="toast" id="toast" role="status">Copié !</div>
 <script src="script.js?v=6"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="compte.js?v=1"></script>
+<script src="compte.js?v=3"></script>
 </body>
 </html>

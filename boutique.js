@@ -34,12 +34,12 @@ const CLES = [
   { id: "commune", nom: "Clé du paysan", coffre: "Coffre du paysan", couleur: "#c9ced8",
     desc: "Argent, livres d'enchantement, spawners, buissons de fer et d'or, cosmétiques.", lien: "" },
   { id: "rare", nom: "Clé du chevalier", coffre: "Coffre du chevalier", couleur: "#5aa9f0",
-    desc: "Spawners de blaze et d'enderman, buisson de diamant, foreuse, carrière, livres II et III.", lien: "", populaire: true },
+    desc: "Spawners de blaze et d'enderman, buisson de diamant, foreuse, carrière, livres II et III.", lien: "" },
   { id: "royale", nom: "Clé du roi", coffre: "Coffre du roi", couleur: "#f1d78f",
     desc: "Golems de fer, cristaux, ailes et capes, skins d'épée, phare et foreuse III.", lien: "" },
   { id: "noelplus", nom: "Clé de Noël+", coffre: "Coffre de Noël+", couleur: "#ffc83c", badge: "Édition Noël",
     desc: "Grades VIP et VIP+ (30 jours), armure de Noël, ailes et cape de givre, skins d'outils, jusqu'à 750 M$.", lien: "" },
-  { id: "ultime", nom: "Clé ultime", coffre: "Coffre ultime", couleur: "#b05cff", badge: "Exclusif boutique",
+  { id: "ultime", nom: "Clé ultime", coffre: "Coffre ultime", couleur: "#b05cff", populaire: true,
     desc: "Grades VIP et VIP+ (30 jours), jusqu'à 2 milliards $, cristaux, ailes et capes de dragon, cosmétiques des enchères.", lien: "" },
 ];
 // =================================================

@@ -86,7 +86,7 @@ h3 { font-size: 1.25rem; }
   transition: opacity .7s, visibility .7s; animation: auto-fin 0s 4s forwards;
 }
 .js-ok .chargement div { display: grid; justify-items: center; gap: 26px; }
-.js-ok .chargement img { width: 96px; animation: respire 1.8s ease-in-out infinite; }
+.js-ok .chargement img { width: 96px; border-radius: 22%; animation: respire 1.8s ease-in-out infinite; }
 .js-ok .chargement span { width: 140px; height: 1px; background: var(--ligne); position: relative; overflow: hidden; }
 .js-ok .chargement span::after { content: ""; position: absolute; inset: 0; background: var(--or); animation: charge 1.2s var(--courbe) infinite; }
 .charge .chargement { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -101,7 +101,7 @@ h3 { font-size: 1.25rem; }
 .entete.defile, .entete.menu-ouvert { background: rgba(5,7,15,.82); backdrop-filter: blur(14px); border-color: var(--ligne-2); }
 .barre { display: flex; align-items: center; justify-content: space-between; height: 78px; }
 .marque { display: flex; align-items: center; gap: 12px; font: 700 1.05rem/1 var(--titre); letter-spacing: .22em; color: var(--ivoire); }
-.marque img { width: 38px; }
+.marque img { width: 38px; border-radius: 22%; }
 .nav { display: flex; align-items: center; gap: 34px; list-style: none; }
 .nav a { position: relative; font: 500 .74rem/1 var(--corps); letter-spacing: .2em; text-transform: uppercase; color: var(--texte); transition: color .3s; padding: 8px 0; }
 .nav a:not(.bouton)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--or); transform: scaleX(0); transition: transform .35s var(--courbe); }
@@ -137,7 +137,7 @@ h3 { font-size: 1.25rem; }
 .heros::after { content: ""; position: absolute; inset: auto 0 0; height: 200px; z-index: -1; background: linear-gradient(transparent, var(--nuit)); }
 .heros-texte { display: grid; justify-items: center; }
 .blason { position: relative; width: clamp(150px, 20vw, 220px); margin-bottom: 26px; }
-.blason img { position: relative; filter: drop-shadow(0 20px 50px rgba(0,0,0,.6)); animation: flotte 7s ease-in-out infinite; }
+.blason img { position: relative; border-radius: 22%; filter: drop-shadow(0 20px 50px rgba(0,0,0,.6)); animation: flotte 7s ease-in-out infinite; }
 .blason::before { content: ""; position: absolute; inset: -35%; background: radial-gradient(circle, rgba(214,178,94,.3), transparent 62%); animation: respire 5s ease-in-out infinite; }
 @keyframes flotte { 50% { transform: translateY(-12px); } }
 .heros h1 { font-size: clamp(3rem, 11vw, 8.2rem); font-weight: 700; letter-spacing: .14em; line-height: 1; margin-right: -.14em;

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fondateurs — Valdoria</title>
+  <meta name="robots" content="noindex, nofollow">
+    <meta property="og:image" content="https://www.valdoria-skyblock.fr/img/logo.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
+  <style>
+    .fonda { max-width: 1100px; margin: 0 auto; padding-bottom: 120px; }
+    .fonda-sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .fonda-sites .panneau { padding: 30px; }
+    .fonda-sites h2 { font-size: 1.35rem; margin: 10px 0 18px; }
+    .fonda-place { font: 700 3.2rem/1 var(--titre); color: var(--or-clair); }
+    .fonda-place sup { font-size: 1.1rem; }
+    .fonda-place.vide { font-size: 1.1rem; color: var(--doux); font-family: var(--corps); font-weight: 500; }
+    .fonda-evol { font-size: .85rem; margin: 8px 0 20px; color: var(--doux); }
+    .fonda-evol .monte { color: var(--vert); } .fonda-evol .baisse { color: var(--rouge); }
+    .fonda-chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid var(--ligne); padding-top: 18px; }
+    .fonda-chiffres b { display: block; font: 600 1.5rem/1.1 var(--titre); color: var(--ivoire); }
+    .fonda-chiffres span { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+    .fonda-note { font-size: .78rem; color: var(--doux); margin-top: 16px; }
+    .fonda-graphe { margin-top: 26px; }
+    .fonda-graphe svg { width: 100%; height: auto; display: block; }
+    .fonda-legende { display: flex; flex-wrap: wrap; gap: 18px; font-size: .82rem; margin-top: 10px; }
+    .fonda-legende i { display: inline-block; width: 12px; height: 3px; margin-right: 7px; vertical-align: middle; }
+    .fonda-barre { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 22px; color: var(--doux); font-size: .85rem; flex-wrap: wrap; }
+    .fonda-barre select { background: var(--nuit-2); color: var(--ivoire); border: 1px solid var(--ligne-2); padding: 6px 10px; font: inherit; }
+  </style>
+</head>
+<body>
+<div class="chargement" aria-hidden="true"><div><img src="img/logo.png" alt=""><span></span></div></div>
+<div class="progression" aria-hidden="true"></div>
+
+<header class="entete">
+  <div class="conteneur barre">
+    <a class="marque" href="index.html"><img src="img/favicon.png" alt="">VALDORIA</a>
+    <button class="menu-bouton" aria-expanded="false" aria-controls="nav">Menu</button>
+    <ul class="nav" id="nav">
+      <li><a href="index.html#royaume">Le royaume</a></li>
+      <li><a href="index.html#classements">Classements</a></li>
+      <li><a href="index.html#vote">Vote</a></li>
+      <li><a href="boutique.html">Boutique</a></li>
+      <li><a href="regles.html">Règles</a></li>
+      <li><a href="compte.html">Compte</a></li>
+      <li class="jouer"><a class="bouton bouton-or" href="index.html#rejoindre">Jouer</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="page-heros petit">
+    <div class="ciel" aria-hidden="true"></div>
+    <div class="rayons" aria-hidden="true"></div>
+    <canvas class="braises" aria-hidden="true"></canvas>
+    <div class="conteneur">
+      <div class="centre entre"><span class="surtitre">Espace privé</span></div>
+      <h1 class="entre">Les <span class="or">votes</span></h1>
+      <p class="entre">Votes et place au classement sur chaque site, relevés toutes les 15 minutes par le serveur.</p>
+    </div>
+  </div>
+
+  <div class="conteneur fonda">
+    <p class="compte-attente" id="etat">Chargement…</p>
+    <div id="contenu" hidden>
+      <div class="fonda-barre">
+        <span id="maj"></span>
+        <label>Graphique : <select id="periode"><option value="7">7 jours</option><option value="30" selected>30 jours</option><option value="90">90 jours</option></select></label>
+      </div>
+      <div class="fonda-sites" id="sites"></div>
+      <article class="panneau fonda-graphe">
+        <span class="marqueur">Place au classement</span>
+        <div id="graphe-place"></div>
+        <span class="marqueur" style="display:block;margin-top:28px">Votes du mois</span>
+        <div id="graphe-votes"></div>
+        <div class="fonda-legende" id="legende"></div>
+      </article>
+      <p class="compte-aide" style="margin-top:22px">Connecté avec <b id="email"></b> · <button type="button" class="lien" id="deconnexion">Se déconnecter</button></p>
+    </div>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div>
+        <a class="marque" href="index.html"><img src="img/favicon.png" alt="">VALDORIA</a>
+        <p>Serveur Minecraft skyblock français, sur Java et Bedrock.</p>
+        <dl class="pied-adresses">
+          <div><dt>Java</dt><dd><code>play.valdoria-skyblock.fr</code></dd></div>
+          <div><dt>Bedrock</dt><dd><code>play.valdoria-skyblock.fr</code> · port <code>41145</code></dd></div>
+        </dl>
+      </div>
+      <div><h4>Jouer</h4><ul><li><a href="index.html#rejoindre">Rejoindre</a></li><li><a href="index.html#classements">Classements</a></li><li><a href="regles.html">Règlement</a></li></ul></div>
+      <div><h4>Voter</h4><ul><li><a href="http://www.serveurs-minecraft.org/vote.php?id=64193" target="_blank" rel="noopener">Serveurs-Minecraft.org</a></li><li><a href="https://serveur-prive.net/minecraft/valdoria-skyblock/vote" target="_blank" rel="noopener">Serveur-Prive.net</a></li><li><a href="https://top-serveurs.net/minecraft/vote/valdoria-6b29706176bbd" target="_blank" rel="noopener">Top-Serveurs.net</a></li></ul></div>
+      <div><h4>Royaume</h4><ul><li><a href="boutique.html">Boutique</a></li><li><a href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Discord</a></li><li><a href="https://discord.gg/tVZnZz2e9T" target="_blank" rel="noopener">Support</a></li><li><a href="compte.html">Mon compte</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
+    </div>
+    <div class="pied-bas"><span>© 2026 Valdoria. Tous droits réservés.</span><span>Référencé sur <a href="http://www.serveurs-minecraft.org/">Serveur Minecraft</a></span><span>Non affilié à Mojang Studios ni à Microsoft.</span></div>
+  </div>
+</footer>
+
+<script src="script.js?v=6"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="fondateurs.js?v=1"></script>
+</body>
+</html>

@@ -10,6 +10,8 @@ const OFFRES = [
   { prix: 24.99, points: 2750,  couleur: "#f1d78f", lien: "", populaire: true },
   { prix: 49.99, points: 6000,  couleur: "#5aa9f0", lien: "" },
   { prix: 99.99, points: 12500, couleur: "#b05cff", lien: "" },
+  // offre de test : visible seulement avec ?test dans l'adresse (boutique.html?test). À retirer après le test.
+  { prix: 1, points: 100, couleur: "#ff7a6b", lien: "", test: true },
 ];
 // =================================================
 
@@ -27,14 +29,15 @@ const OFFRES = [
   fenetre.addEventListener("click", (e) => { if (e.target === fenetre) fenetre.close(); });
 
   const liste = document.getElementById("liste-points");
-  OFFRES.forEach((o, i) => {
+  const modeTest = new URLSearchParams(location.search).has("test");
+  OFFRES.filter((o) => !o.test || modeTest).forEach((o, i) => {
     const bonus = Math.round((o.points / (Math.round(o.prix) * PB_PAR_EURO) - 1) * 100);
     const a = document.createElement("article");
     a.className = "carte offre apparait" + (o.populaire ? " populaire" : "");
     a.style.setProperty("--g", o.couleur);
     a.style.setProperty("--retard", i * 0.08 + "s");
     a.innerHTML =
-      (o.populaire ? '<span class="ruban-pop">Le plus vendu</span>' : "") +
+      (o.populaire || o.test ? '<span class="ruban-pop">' + (o.test ? "Test" : "Le plus vendu") + "</span>" : "") +
       '<div class="carte-tete"><b>' + nombre(o.points) + "</b><small>points boutique</small></div>" +
       '<p class="bonus">' + (bonus > 0 ? "<b>+" + bonus + " %</b> de points offerts" : "") + "</p>" +
       '<p class="prix"><strong>' + euros(o.prix) + "</strong></p>";

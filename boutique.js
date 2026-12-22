@@ -1,32 +1,34 @@
 // Valdoria — boutique : points boutique (PB)
 // ====== À MODIFIER : offres et liens de paiement ======
 // lien : adresse de paiement (Tebex...) ; vide = fenêtre « bientôt ».
-// Base : 5 € = 500 PB (100 PB par euro) ; le bonus est calculé à partir de là.
+// Base : 5 € = 500 PB (100 PB par euro) ; le bonus est calculé à partir de là (prix arrondi à l'euro).
+// Prix psychologiques : 4,99 € au lieu de 5 €, etc.
 const PB_PAR_EURO = 100;
 const OFFRES = [
-  { prix: 5,   points: 500,   couleur: "#c9ced8", lien: "" },
-  { prix: 10,  points: 1000,  couleur: "#5ad19a", lien: "" },
-  { prix: 25,  points: 2750,  couleur: "#f1d78f", lien: "", populaire: true },
-  { prix: 50,  points: 6000,  couleur: "#5aa9f0", lien: "" },
-  { prix: 100, points: 12000, couleur: "#b05cff", lien: "" },
+  { prix: 4.99,  points: 500,   couleur: "#c9ced8", lien: "" },
+  { prix: 9.99,  points: 1000,  couleur: "#5ad19a", lien: "" },
+  { prix: 24.99, points: 2750,  couleur: "#f1d78f", lien: "", populaire: true },
+  { prix: 49.99, points: 6000,  couleur: "#5aa9f0", lien: "" },
+  { prix: 99.99, points: 12000, couleur: "#b05cff", lien: "" },
 ];
 // =================================================
 
 (() => {
   const fenetre = document.getElementById("fenetre");
   const nombre = (n) => n.toLocaleString("fr-FR");
+  const euros = (n) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
   function acheter(o) {
     if (o.lien) { window.open(o.lien, "_blank", "noopener"); return; }
     document.getElementById("fenetre-titre").textContent = nombre(o.points) + " points boutique";
-    document.getElementById("fenetre-prix").textContent = o.prix + " €";
+    document.getElementById("fenetre-prix").textContent = euros(o.prix);
     fenetre.showModal();
   }
   fenetre.addEventListener("click", (e) => { if (e.target === fenetre) fenetre.close(); });
 
   const liste = document.getElementById("liste-points");
   OFFRES.forEach((o, i) => {
-    const bonus = Math.round((o.points / (o.prix * PB_PAR_EURO) - 1) * 100);
+    const bonus = Math.round((o.points / (Math.round(o.prix) * PB_PAR_EURO) - 1) * 100);
     const a = document.createElement("article");
     a.className = "carte offre apparait" + (o.populaire ? " populaire" : "");
     a.style.setProperty("--g", o.couleur);
@@ -35,7 +37,7 @@ const OFFRES = [
       (o.populaire ? '<span class="ruban-pop">Le plus vendu</span>' : "") +
       '<div class="carte-tete"><b>' + nombre(o.points) + "</b><small>points boutique</small></div>" +
       '<p class="bonus">' + (bonus > 0 ? "<b>+" + bonus + " %</b> de points offerts" : "") + "</p>" +
-      '<p class="prix"><strong>' + o.prix + " €</strong></p>";
+      '<p class="prix"><strong>' + euros(o.prix) + "</strong></p>";
     const b = document.createElement("button");
     b.type = "button";
     b.className = "bouton " + (o.populaire ? "bouton-or" : "bouton-ligne");

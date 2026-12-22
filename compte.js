@@ -100,6 +100,15 @@ const CLASSEMENTS = "https://raw.githubusercontent.com/solian1709/valdoria-site/
     afficher();
   });
 
+  // Serveurs-Minecraft.org ne connaît que l'adresse IP du votant : au clic, la base garde (48 h) le pseudo du compte et
+  // l'adresse de la connexion, et le serveur de jeu y retrouve le vote. Sans compte relié, rien n'est envoyé.
+  let relie = false;
+  document.querySelectorAll('a[href*="serveurs-minecraft.org/vote"]').forEach((a) => {
+    const noter = () => { if (relie) sb.rpc("vote_clic", { p_site: "serveurs-minecraft-org" }).then(() => {}, () => {}); };
+    a.addEventListener("click", noter);
+    a.addEventListener("auxclick", (e) => { if (e.button === 1) noter(); });
+  });
+
   document.querySelectorAll(".deconnexion").forEach((b) => b.addEventListener("click", () => sb.auth.signOut()));
   $("#changer-pseudo").addEventListener("click", () => montrer("#vue-lier"));
 
@@ -123,11 +132,13 @@ const CLASSEMENTS = "https://raw.githubusercontent.com/solian1709/valdoria-site/
   async function afficher() {
     const { data } = await sb.auth.getSession();
     const session = data.session;
+    relie = false;
     if (!session) { changerMode(mode); montrer("#vue-connexion"); return; }
     document.querySelectorAll(".email").forEach((e) => { e.textContent = session.user.email; });
     const r = await sb.from("profils").select("pseudo, lie_le").maybeSingle();
     if (r.error || !r.data) { montrer("#vue-lier"); return; }
     const p = r.data;
+    relie = true;
     $("#profil-pseudo").textContent = p.pseudo;
     $("#profil-tete").src = "https://mc-heads.net/avatar/" + encodeURIComponent(p.pseudo) + "/96";
     $("#profil-tete").alt = p.pseudo;

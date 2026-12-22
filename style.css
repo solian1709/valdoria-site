@@ -527,6 +527,10 @@ tbody tr:hover { background: rgba(214,178,94,.04); }
 .fenetre-corps .petit { font-size: .82rem; opacity: .7; margin: 0; }
 .erreur-achat { color: #ff8a7a; font-size: .9rem; margin: 0; }
 #achat-payer:disabled { opacity: .6; cursor: not-allowed; }
+.qr-apple { width: 100%; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; text-align: left; font-size: .9rem; }
+.qr-apple[hidden] { display: none; }
+.qr-apple svg { display: block; width: 132px; height: 132px; background: #fff; }
+.qr-apple b { color: var(--or-clair); }
 .moyens { width: 100%; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .moyens legend { width: 100%; margin-bottom: 10px; text-align: center; }
 .moyens label { position: relative; cursor: pointer; }

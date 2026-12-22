@@ -27,17 +27,34 @@ const OFFRES = [
   let choisie = null;
 
   // Moyen de paiement choisi ici : Tebex l'ouvre en premier (noms Tebex : globalcards_proxy, applepay, googlepay, paypal).
+  const PSEUDO = /^\.?[A-Za-z0-9_ ]{2,19}$/;
+  const zoneQr = document.getElementById("achat-qr");
   const noteApple = document.getElementById("achat-apple");
   const appleDispo = () => { try { return !!window.ApplePaySession && ApplePaySession.canMakePayments(); } catch { return false; } };
   const moyen = () => form.elements.moyen.value;
   function majMoyen() {
     const bloque = moyen() === "applepay" && !appleDispo();
-    noteApple.hidden = !bloque;
     payer.disabled = bloque;
+    // Sur ordinateur : QR code à scanner avec l'iPhone (créé ici, sans service extérieur). Sur téléphone : simple message.
+    const qr = bloque && !!window.qrcode && !matchMedia("(pointer: coarse)").matches;
+    noteApple.hidden = !bloque || qr;
+    zoneQr.hidden = !qr;
+    if (qr) dessinerQr();
   }
-  document.getElementById("achat-moyens").addEventListener("change", majMoyen);
+  // Le lien met l'offre et le pseudo après « # » : ils ne sont jamais envoyés au serveur du site.
+  function dessinerQr() {
+    const p = new URLSearchParams({ achat: choisie.paquet });
+    const pseudo = champ.value.trim();
+    if (PSEUDO.test(pseudo)) p.set("pseudo", pseudo);
+    const q = qrcode(0, "M");
+    q.addData(location.origin + location.pathname + "#" + p);
+    q.make();
+    document.getElementById("achat-qr-image").innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
+  }
+  champ.addEventListener("input", () => { if (!zoneQr.hidden) dessinerQr(); });
+  document.getElementById("achat-moyens").addEventListener("change", () => { majMoyen(); if (!zoneQr.hidden) zoneQr.scrollIntoView({ block: "nearest" }); });
 
-  function acheter(o) {
+  function acheter(o, lien) {
     if (!o.paquet) {
       if (o.lien) { window.open(o.lien, "_blank", "noopener"); return; }
       document.getElementById("fenetre-titre").textContent = nombre(o.points) + " points boutique";
@@ -48,13 +65,13 @@ const OFFRES = [
     choisie = o;
     document.getElementById("achat-titre").textContent = nombre(o.points) + " points boutique";
     document.getElementById("achat-prix").textContent = euros(o.prix);
-    champ.value = localStorage.getItem("valdoria-pseudo") || "";
+    champ.value = (lien && lien.pseudo) || localStorage.getItem("valdoria-pseudo") || "";
     erreur.hidden = true;
-    form.elements.moyen.value = appleDispo() ? "applepay" : "globalcards_proxy";
+    form.elements.moyen.value = lien || appleDispo() ? "applepay" : "globalcards_proxy";
     majMoyen();
     payer.textContent = "Payer " + euros(o.prix);
     achat.showModal();
-    champ.focus();
+    if (!lien || !champ.value) champ.focus();
   }
 
   async function api(url, corps) {
@@ -67,7 +84,7 @@ const OFFRES = [
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const pseudo = champ.value.trim();
-    if (!/^\.?[A-Za-z0-9_ ]{2,19}$/.test(pseudo)) {
+    if (!PSEUDO.test(pseudo)) {
       erreur.textContent = "Pseudo invalide : vérifie l'orthographe exacte.";
       erreur.hidden = false;
       return;
@@ -122,6 +139,18 @@ const OFFRES = [
     a.append(b);
     liste.append(a);
   });
+
+  // Arrivée par le QR code : ouvrir directement l'offre avec Apple Pay.
+  function ouvrirLien() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    const o = OFFRES.find((x) => String(x.paquet) === p.get("achat"));
+    if (!o || achat.open) return;
+    const pseudo = p.get("pseudo") || "";
+    history.replaceState(null, "", location.pathname + location.search);
+    acheter(o, { pseudo: PSEUDO.test(pseudo) ? pseudo : "" });
+  }
+  ouvrirLien();
+  window.addEventListener("hashchange", ouvrirLien);
 
   // les cartes créées ici doivent aussi apparaître au défilement
   window.dispatchEvent(new Event("valdoria:nouveau"));

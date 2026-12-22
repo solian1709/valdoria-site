@@ -5,13 +5,13 @@
 // Prix psychologiques : 4,99 € au lieu de 5 €, etc.
 const PB_PAR_EURO = 100;
 const OFFRES = [
-  { prix: 4.99,  points: 500,   couleur: "#c9ced8", lien: "" },
-  { prix: 9.99,  points: 1000,  couleur: "#5ad19a", lien: "" },
-  { prix: 24.99, points: 2750,  couleur: "#f1d78f", lien: "", populaire: true },
-  { prix: 49.99, points: 6000,  couleur: "#5aa9f0", lien: "" },
-  { prix: 99.99, points: 12500, couleur: "#b05cff", lien: "" },
+  { prix: 4.99,  points: 500,   couleur: "#c9ced8", lien: "https://valdoria-store.tebex.store/package/7898320" },
+  { prix: 9.99,  points: 1000,  couleur: "#5ad19a", lien: "https://valdoria-store.tebex.store/package/7898321" },
+  { prix: 24.99, points: 2750,  couleur: "#f1d78f", lien: "https://valdoria-store.tebex.store/package/7898325", populaire: true },
+  { prix: 49.99, points: 6000,  couleur: "#5aa9f0", lien: "https://valdoria-store.tebex.store/package/7898327" },
+  { prix: 99.99, points: 12500, couleur: "#b05cff", lien: "https://valdoria-store.tebex.store/package/7898335" },
   // offre de test : visible seulement avec ?test dans l'adresse (boutique.html?test). À retirer après le test.
-  { prix: 1, points: 100, couleur: "#ff7a6b", lien: "", test: true },
+  { prix: 1, points: 100, couleur: "#ff7a6b", lien: "https://valdoria-store.tebex.store/package/7898346", test: true },
 ];
 // =================================================
 

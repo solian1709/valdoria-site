@@ -26,6 +26,17 @@ const OFFRES = [
   const payer = document.getElementById("achat-payer");
   let choisie = null;
 
+  // Moyen de paiement choisi ici : Tebex l'ouvre en premier (noms Tebex : globalcards_proxy, applepay, googlepay, paypal).
+  const noteApple = document.getElementById("achat-apple");
+  const appleDispo = () => { try { return !!window.ApplePaySession && ApplePaySession.canMakePayments(); } catch { return false; } };
+  const moyen = () => form.elements.moyen.value;
+  function majMoyen() {
+    const bloque = moyen() === "applepay" && !appleDispo();
+    noteApple.hidden = !bloque;
+    payer.disabled = bloque;
+  }
+  document.getElementById("achat-moyens").addEventListener("change", majMoyen);
+
   function acheter(o) {
     if (!o.paquet) {
       if (o.lien) { window.open(o.lien, "_blank", "noopener"); return; }
@@ -39,7 +50,8 @@ const OFFRES = [
     document.getElementById("achat-prix").textContent = euros(o.prix);
     champ.value = localStorage.getItem("valdoria-pseudo") || "";
     erreur.hidden = true;
-    payer.disabled = false;
+    form.elements.moyen.value = appleDispo() ? "applepay" : "globalcards_proxy";
+    majMoyen();
     payer.textContent = "Payer " + euros(o.prix);
     achat.showModal();
     champ.focus();
@@ -71,7 +83,7 @@ const OFFRES = [
       await api("https://headless.tebex.io/api/baskets/" + panier.ident + "/packages", { package_id: String(choisie.paquet), quantity: 1 });
       if (!window.Tebex) throw new Error("Tebex indisponible");
       achat.close();
-      Tebex.checkout.init({ ident: panier.ident, theme: "dark", locale: "fr_FR", colors: [{ name: "primary", color: "#d4a537" }] });
+      Tebex.checkout.init({ ident: panier.ident, theme: "dark", locale: "fr_FR", defaultPaymentMethod: moyen(), colors: [{ name: "primary", color: "#d4a537" }] });
       Tebex.checkout.on("payment:complete", () => document.getElementById("fenetre-merci").showModal());
       Tebex.checkout.launch();
     } catch (err) {

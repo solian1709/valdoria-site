@@ -526,4 +526,14 @@ tbody tr:hover { background: rgba(214,178,94,.04); }
 .champ:focus { border-color: var(--or-clair); }
 .fenetre-corps .petit { font-size: .82rem; opacity: .7; margin: 0; }
 .erreur-achat { color: #ff8a7a; font-size: .9rem; margin: 0; }
-#achat-payer:disabled { opacity: .6; cursor: wait; }
+#achat-payer:disabled { opacity: .6; cursor: not-allowed; }
+.moyens { width: 100%; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.moyens legend { width: 100%; margin-bottom: 10px; text-align: center; }
+.moyens label { position: relative; cursor: pointer; }
+.moyens input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.moyens span { display: grid; justify-items: center; align-content: center; gap: 4px; height: 100%; padding: 10px 6px; background: rgba(3,5,11,.55); border: 1px solid var(--ligne); color: var(--texte); transition: border-color .2s, background .2s; }
+.moyens svg { width: 38px; height: 38px; }
+.moyens b { font-size: .85rem; font-weight: 600; }
+.moyens label:hover span { border-color: var(--or); }
+.moyens input:checked + span { border-color: var(--or-clair); background: rgba(212,165,55,.16); box-shadow: inset 0 0 0 1px var(--or-clair); }
+.moyens input:focus-visible + span { outline: 2px solid var(--or-clair); outline-offset: 3px; }

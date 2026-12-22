@@ -9,7 +9,7 @@ const OFFRES = [
   { prix: 9.99,  points: 1000,  couleur: "#5ad19a", lien: "" },
   { prix: 24.99, points: 2750,  couleur: "#f1d78f", lien: "", populaire: true },
   { prix: 49.99, points: 6000,  couleur: "#5aa9f0", lien: "" },
-  { prix: 99.99, points: 12000, couleur: "#b05cff", lien: "" },
+  { prix: 99.99, points: 12500, couleur: "#b05cff", lien: "" },
 ];
 // =================================================
 

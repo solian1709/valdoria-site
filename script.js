@@ -237,6 +237,9 @@ document.documentElement.classList.add("js-ok");
     tableau.innerHTML = '<div class="podium">' + marches + '</div><p class="vide-texte">Les premiers classements arrivent dès l\'ouverture du royaume.<br>À toi de prendre la première place.</p>';
   }
 
+  // points boutique versés chaque mois au top 3 des votes (plugin : vote.top-mois)
+  const GAINS_VOTES = [1000, 750, 500];
+
   function afficherTableau() {
     const c = categories().find((x) => x.id === actif);
     if (!c) { attente(); return; }
@@ -255,6 +258,10 @@ document.documentElement.classList.add("js-ok");
       const nom = document.createElement("span"); nom.className = "nom"; nom.textContent = nomDe(j);
       const v = document.createElement("span"); v.className = "valeur"; v.textContent = val(j);
       m.append(img, place, nom, v);
+      if (c.id === "votes") {
+        const g = document.createElement("span"); g.className = "gain"; g.textContent = "+" + nombre.format(GAINS_VOTES[i]) + " PB";
+        m.append(g);
+      }
       podium.append(m);
     });
     const ol = document.createElement("ol");
@@ -272,6 +279,11 @@ document.documentElement.classList.add("js-ok");
       ol.append(li);
     });
     tableau.replaceChildren(podium, ol);
+    if (c.id === "votes") {
+      const p = document.createElement("p"); p.className = "maj";
+      p.textContent = "À la fin du mois, les 3 premiers reçoivent leurs points boutique (PB) en jeu.";
+      tableau.append(p);
+    }
   }
 
   if (tableau) {

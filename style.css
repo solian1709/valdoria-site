@@ -229,6 +229,7 @@ section + section { border-top: 1px solid var(--ligne-2); }
 .place { font: 700 .8rem/1 var(--titre); color: var(--m); letter-spacing: .1em; margin-top: 8px; }
 .marche .nom { font: 600 1.05rem/1.2 var(--titre); color: var(--ivoire); word-break: break-word; }
 .marche .valeur { font-size: .9rem; color: var(--or-clair); font-variant-numeric: tabular-nums; }
+.marche .gain { padding: 6px 12px; font: 600 .8rem/1 var(--corps); color: var(--or-clair); border: 1px solid var(--ligne); }
 .fantome .ombre-tete { width: 84px; height: 84px; background: rgba(255,255,255,.05); }
 .barre-f { width: 110px; height: 10px; background: rgba(255,255,255,.05); }
 .barre-f.courte { width: 70px; }

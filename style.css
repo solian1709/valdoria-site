@@ -498,6 +498,8 @@ tbody tr:hover { background: rgba(214,178,94,.04); }
 .vote-bandeau strong { font: 600 1.05rem/1.2 var(--titre); color: var(--or); letter-spacing: .04em; }
 .vote-bandeau span { color: var(--texte); font-size: .92rem; }
 .vote-bandeau .lien { justify-self: start; font-size: .85rem; }
+#vote .compte-carte { max-width: 620px; }
+#vote .compte-carte h3 { font-size: 1.7rem; margin: 12px 0 6px; }
 .votes-compte { list-style: none; display: grid; gap: 12px; margin: 24px 0 6px; }
 .votes-compte li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; }
 .votes-compte .bouton { justify-content: center; }

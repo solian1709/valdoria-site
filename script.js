@@ -310,6 +310,11 @@ document.documentElement.classList.add("js-ok");
   const chronos = [];
   SITES_VOTE.forEach((site) => {
     $$('a[href*="' + site.trouve + '"]').forEach((a) => {
+      // Serveurs-Minecraft.org ne connaît pas les pseudos : ailleurs que sur la page de vote, on passe d'abord par elle
+      // (compte.html?vote), où le clic relie le vote au compte. Le lien reste celui du site pour le référencement.
+      if (site.cle === "smo" && a.href.includes("vote.php") && !document.querySelector("#vue-vote")) {
+        a.addEventListener("click", (e) => { e.preventDefault(); location.href = "compte.html?vote"; });
+      } else
       a.addEventListener("click", () => { if (Date.now() - lireVote(site.cle) >= site.minutes * 60000) { ecrireVote(site.cle); majChronos(); } });
       if (a.closest("footer")) return;
       let info = a.nextElementSibling;

@@ -11,8 +11,6 @@ const OFFRES = [
   { prix: 24.99, points: 2750,  couleur: "#f1d78f", paquet: 7898325, lien: "https://valdoria-store.tebex.store/package/7898325", populaire: true },
   { prix: 49.99, points: 6000,  couleur: "#5aa9f0", paquet: 7898327, lien: "https://valdoria-store.tebex.store/package/7898327" },
   { prix: 99.99, points: 12500, couleur: "#b05cff", paquet: 7898335, lien: "https://valdoria-store.tebex.store/package/7898335" },
-  // offre de test : visible seulement avec ?test dans l'adresse (boutique.html?test). À retirer après le test.
-  { prix: 1, points: 100, couleur: "#ff7a6b", paquet: 7898346, lien: "https://valdoria-store.tebex.store/package/7898346", test: true },
 ];
 // =================================================
 

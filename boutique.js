@@ -1,17 +1,18 @@
 // Valdoria — boutique : points boutique (PB)
 // ====== À MODIFIER : offres et liens de paiement ======
-// lien : adresse de paiement (Tebex...) ; vide = fenêtre « bientôt ».
+// paquet : numéro du paquet Tebex (paiement sur le site via Tebex.js) ; lien : page Tebex de secours ; rien = fenêtre « bientôt ».
+const TEBEX_JETON = "15mpa-6c076e032dd4aaf4f15a7b4ef59cd68fa07789be"; // jeton PUBLIC de la boutique (jamais la clé privée)
 // Base : 5 € = 500 PB (100 PB par euro) ; le bonus est calculé à partir de là (prix arrondi à l'euro).
 // Prix psychologiques : 4,99 € au lieu de 5 €, etc.
 const PB_PAR_EURO = 100;
 const OFFRES = [
-  { prix: 4.99,  points: 500,   couleur: "#c9ced8", lien: "https://valdoria-store.tebex.store/package/7898320" },
-  { prix: 9.99,  points: 1000,  couleur: "#5ad19a", lien: "https://valdoria-store.tebex.store/package/7898321" },
-  { prix: 24.99, points: 2750,  couleur: "#f1d78f", lien: "https://valdoria-store.tebex.store/package/7898325", populaire: true },
-  { prix: 49.99, points: 6000,  couleur: "#5aa9f0", lien: "https://valdoria-store.tebex.store/package/7898327" },
-  { prix: 99.99, points: 12500, couleur: "#b05cff", lien: "https://valdoria-store.tebex.store/package/7898335" },
+  { prix: 4.99,  points: 500,   couleur: "#c9ced8", paquet: 7898320, lien: "https://valdoria-store.tebex.store/package/7898320" },
+  { prix: 9.99,  points: 1000,  couleur: "#5ad19a", paquet: 7898321, lien: "https://valdoria-store.tebex.store/package/7898321" },
+  { prix: 24.99, points: 2750,  couleur: "#f1d78f", paquet: 7898325, lien: "https://valdoria-store.tebex.store/package/7898325", populaire: true },
+  { prix: 49.99, points: 6000,  couleur: "#5aa9f0", paquet: 7898327, lien: "https://valdoria-store.tebex.store/package/7898327" },
+  { prix: 99.99, points: 12500, couleur: "#b05cff", paquet: 7898335, lien: "https://valdoria-store.tebex.store/package/7898335" },
   // offre de test : visible seulement avec ?test dans l'adresse (boutique.html?test). À retirer après le test.
-  { prix: 1, points: 100, couleur: "#ff7a6b", lien: "https://valdoria-store.tebex.store/package/7898346", test: true },
+  { prix: 1, points: 100, couleur: "#ff7a6b", paquet: 7898346, lien: "https://valdoria-store.tebex.store/package/7898346", test: true },
 ];
 // =================================================
 
@@ -20,12 +21,74 @@ const OFFRES = [
   const nombre = (n) => n.toLocaleString("fr-FR");
   const euros = (n) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
+  const achat = document.getElementById("fenetre-achat");
+  const form = document.getElementById("form-achat");
+  const champ = document.getElementById("achat-pseudo");
+  const erreur = document.getElementById("achat-erreur");
+  const payer = document.getElementById("achat-payer");
+  let choisie = null;
+
   function acheter(o) {
-    if (o.lien) { window.open(o.lien, "_blank", "noopener"); return; }
-    document.getElementById("fenetre-titre").textContent = nombre(o.points) + " points boutique";
-    document.getElementById("fenetre-prix").textContent = euros(o.prix);
-    fenetre.showModal();
+    if (!o.paquet) {
+      if (o.lien) { window.open(o.lien, "_blank", "noopener"); return; }
+      document.getElementById("fenetre-titre").textContent = nombre(o.points) + " points boutique";
+      document.getElementById("fenetre-prix").textContent = euros(o.prix);
+      fenetre.showModal();
+      return;
+    }
+    choisie = o;
+    document.getElementById("achat-titre").textContent = nombre(o.points) + " points boutique";
+    document.getElementById("achat-prix").textContent = euros(o.prix);
+    champ.value = localStorage.getItem("valdoria-pseudo") || "";
+    erreur.hidden = true;
+    payer.disabled = false;
+    payer.textContent = "Payer " + euros(o.prix);
+    achat.showModal();
+    champ.focus();
   }
+
+  async function api(url, corps) {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corps) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.data) throw new Error(j.detail || j.title || "Erreur " + r.status);
+    return j.data;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pseudo = champ.value.trim();
+    if (!/^\.?[A-Za-z0-9_ ]{2,19}$/.test(pseudo)) {
+      erreur.textContent = "Pseudo invalide : vérifie l'orthographe exacte.";
+      erreur.hidden = false;
+      return;
+    }
+    localStorage.setItem("valdoria-pseudo", pseudo);
+    payer.disabled = true;
+    payer.textContent = "Ouverture du paiement…";
+    erreur.hidden = true;
+    try {
+      const page = location.origin + location.pathname;
+      const panier = await api("https://headless.tebex.io/api/accounts/" + TEBEX_JETON + "/baskets",
+        { username: pseudo, complete_url: page + "?merci", cancel_url: page, complete_auto_redirect: true });
+      await api("https://headless.tebex.io/api/baskets/" + panier.ident + "/packages", { package_id: String(choisie.paquet), quantity: 1 });
+      if (!window.Tebex) throw new Error("Tebex indisponible");
+      achat.close();
+      Tebex.checkout.init({ ident: panier.ident, theme: "dark", locale: "fr_FR", colors: [{ name: "primary", color: "#d4a537" }] });
+      Tebex.checkout.on("payment:complete", () => document.getElementById("fenetre-merci").showModal());
+      Tebex.checkout.launch();
+    } catch (err) {
+      payer.disabled = false;
+      payer.textContent = "Payer " + euros(choisie.prix);
+      erreur.textContent = /username|player|user/i.test(err.message)
+        ? "Pseudo introuvable : vérifie qu'il est exact (Bedrock : un point devant)."
+        : "Le paiement n'a pas pu s'ouvrir (" + err.message + "). Réessaie, ou passe par la boutique Tebex.";
+      erreur.hidden = false;
+    }
+  });
+  document.getElementById("fermer-achat").addEventListener("click", () => achat.close());
+  achat.addEventListener("click", (e) => { if (e.target === achat) achat.close(); });
+  if (new URLSearchParams(location.search).has("merci")) document.getElementById("fenetre-merci").showModal();
+
   fenetre.addEventListener("click", (e) => { if (e.target === fenetre) fenetre.close(); });
 
   const liste = document.getElementById("liste-points");

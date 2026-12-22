@@ -13,7 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
+<script defer src="https://js.tebex.io/v/1.js"></script>
 </head>
 <body>
 <div class="chargement" aria-hidden="true"><div><img src="img/logo.png" alt=""><span></span></div></div>
@@ -112,8 +113,33 @@
   </form>
 </dialog>
 
+<dialog class="fenetre" id="fenetre-achat">
+  <form class="fenetre-corps" id="form-achat">
+    <button class="fermer" type="button" id="fermer-achat" aria-label="Fermer">×</button>
+    <span class="etiquette">Achat</span>
+    <h3 id="achat-titre">Points boutique</h3>
+    <p class="fenetre-prix" id="achat-prix"></p>
+    <label class="champ-pseudo" for="achat-pseudo">Ton pseudo Minecraft</label>
+    <input class="champ" id="achat-pseudo" name="pseudo" required maxlength="20" autocomplete="nickname" spellcheck="false" placeholder="Pseudo exact">
+    <p class="petit">Bedrock : mets un point devant ton pseudo (ex. <b>.Steve</b>). Les points arrivent sur ce compte, en jeu, à ta prochaine connexion.</p>
+    <p class="erreur-achat" id="achat-erreur" hidden></p>
+    <button class="bouton bouton-or" type="submit" id="achat-payer">Payer</button>
+    <p class="petit">Paiement sécurisé par Tebex.</p>
+  </form>
+</dialog>
+
+<dialog class="fenetre" id="fenetre-merci">
+  <form method="dialog" class="fenetre-corps">
+    <button class="fermer" value="fermer" aria-label="Fermer">×</button>
+    <span class="etiquette">Merci !</span>
+    <h3>Paiement reçu</h3>
+    <p>Tes points boutique arrivent en jeu dans quelques minutes (connecte-toi sur le serveur). Merci de soutenir Valdoria !</p>
+    <button class="bouton bouton-or" value="ok">Super</button>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status">Copié !</div>
 <script src="script.js?v=10"></script>
-<script src="boutique.js?v=11"></script>
+<script src="boutique.js?v=12"></script>
 </body>
 </html>

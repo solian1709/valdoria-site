@@ -519,3 +519,11 @@ tbody tr:hover { background: rgba(214,178,94,.04); }
 @media (max-width: 1100px) { .points { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .points { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .points { grid-template-columns: 1fr; } }
+
+/* fenêtre d'achat (Tebex) */
+.champ-pseudo { font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--or-clair); }
+.champ { width: 100%; padding: 12px 14px; font: inherit; font-size: 1.05rem; text-align: center; color: var(--texte); background: rgba(3,5,11,.55); border: 1px solid var(--ligne); outline: none; }
+.champ:focus { border-color: var(--or-clair); }
+.fenetre-corps .petit { font-size: .82rem; opacity: .7; margin: 0; }
+.erreur-achat { color: #ff8a7a; font-size: .9rem; margin: 0; }
+#achat-payer:disabled { opacity: .6; cursor: wait; }

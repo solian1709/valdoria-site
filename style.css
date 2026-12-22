@@ -501,6 +501,9 @@ tbody tr:hover { background: rgba(214,178,94,.04); }
 .votes-compte li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; }
 .votes-compte .bouton { justify-content: center; }
 .votes-compte small { min-width: 104px; color: var(--doux); font-size: .8rem; }
+.chrono-vote { display: block; margin-top: 10px; color: var(--doux); font-size: .8rem; }
+.chrono-actif { color: var(--or); font-variant-numeric: tabular-nums; }
+.vote-attente { opacity: .55; }
 
 /* points boutique */
 .points { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; align-items: stretch; }

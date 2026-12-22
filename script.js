@@ -280,4 +280,44 @@ document.documentElement.classList.add("js-ok");
   } else if (statut) {
     statutSecours();
   }
+
+  // ---------- votes : compte à rebours avant de pouvoir revoter ----------
+  // Délais réels des sites (vérifiés le 22/12/2026). Le compte à rebours part du clic sur le lien de vote.
+  const SITES_VOTE = [
+    { cle: "smo", trouve: "serveurs-minecraft.org", minutes: 24 * 60, texte: "toutes les 24 h" },
+    { cle: "sp", trouve: "serveur-prive.net", minutes: 90, texte: "toutes les 1 h 30" },
+    { cle: "ts", trouve: "top-serveurs.net", minutes: 120, texte: "toutes les 2 h" },
+  ];
+  const lireVote = (c) => { try { return +localStorage.getItem("vote-" + c) || 0; } catch { return 0; } };
+  const ecrireVote = (c) => { try { localStorage.setItem("vote-" + c, Date.now()); } catch {} };
+  const duree = (ms) => {
+    const t = Math.ceil(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60;
+    const d = (n) => String(n).padStart(2, "0");
+    return h ? h + " h " + d(m) + " min " + d(s) + " s" : m ? m + " min " + d(s) + " s" : s + " s";
+  };
+  const chronos = [];
+  SITES_VOTE.forEach((site) => {
+    $$('a[href*="' + site.trouve + '"]').forEach((a) => {
+      a.addEventListener("click", () => { if (Date.now() - lireVote(site.cle) >= site.minutes * 60000) { ecrireVote(site.cle); majChronos(); } });
+      if (a.closest("footer")) return;
+      let info = a.nextElementSibling;
+      if (!info || info.tagName !== "SMALL") { info = document.createElement("small"); info.className = "chrono-vote"; info.hidden = true; a.after(info); }
+      chronos.push({ site, a, info, defaut: info.textContent, cache: info.hidden });
+    });
+  });
+  function majChronos() {
+    chronos.forEach((c) => {
+      const reste = lireVote(c.site.cle) + c.site.minutes * 60000 - Date.now();
+      const attend = reste > 0;
+      c.a.classList.toggle("vote-attente", attend);
+      c.info.classList.toggle("chrono-actif", attend);
+      c.info.textContent = attend ? "revote dans " + duree(reste) : c.defaut || c.site.texte;
+      c.info.hidden = attend ? false : c.cache;
+    });
+  }
+  if (chronos.length) {
+    majChronos();
+    setInterval(majChronos, 1000);
+    addEventListener("storage", majChronos);
+  }
 })();

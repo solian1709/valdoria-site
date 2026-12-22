@@ -178,9 +178,13 @@ document.documentElement.classList.add("js-ok");
   const charger = () => fetch("https://api.github.com/repos/" + DEPOT + "/contents/classements.json?ref=" + BRANCHE, {
       headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" })
     .then((r) => { if (!r.ok) throw 0; return r.json(); })
-    .catch(() => fetch("data/classements.json", { cache: "no-store" }).then((r) => r.json()))
-    .then(recevoir)
-    .catch(() => recevoir({}));
+    // GitHub limite cette lecture à 60 par heure et par connexion : ensuite, même fichier sans limite (5 min de retard au plus)
+    .catch(() => fetch("https://raw.githubusercontent.com/" + DEPOT + "/" + BRANCHE + "/classements.json", { cache: "no-store" })
+      .then((r) => { if (!r.ok) throw 0; return r.json(); }))
+    // la copie de secours peut être plus ancienne que ce qui est déjà affiché
+    .then((d) => { if (!donnees || !donnees.maj || !d.maj || d.maj >= donnees.maj) recevoir(d); })
+    // coupure : on garde les classements déjà affichés
+    .catch(() => { if (!donnees) recevoir({}); });
 
   function recevoir(d) {
     d = d || {};

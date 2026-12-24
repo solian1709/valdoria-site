@@ -14,6 +14,11 @@ document.documentElement.classList.add("js-ok");
   const $$ = (s) => document.querySelectorAll(s);
   const nombre = new Intl.NumberFormat("fr-FR");
   const tete = (nom, px) => "https://mc-heads.net/avatar/" + encodeURIComponent(nom) + "/" + px;
+  // tête d'une ligne de classement : chef de l'île si connu, et Steve si le nom n'est pas un pseudo (nom d'île)
+  const mettreTete = (img, j, px) => {
+    img.onerror = () => { img.onerror = null; img.src = tete("MHF_Steve", px); };
+    img.src = tete(j.tete || j.nom, px);
+  };
   const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tactile = matchMedia("(hover: none)").matches;
 
@@ -257,7 +262,7 @@ document.documentElement.classList.add("js-ok");
       if (!j) { podium.append(m); return; }
       m.className = "marche p" + (i + 1);
       if (i === 0) { const cou = document.createElement("span"); cou.className = "couronne"; cou.textContent = "♛"; m.append(cou); }
-      const img = document.createElement("img"); img.src = tete(j.nom, 100); img.alt = "";
+      const img = document.createElement("img"); mettreTete(img, j, 100); img.alt = "";
       const place = document.createElement("span"); place.className = "place"; place.textContent = i + 1;
       const nom = document.createElement("span"); nom.className = "nom"; nom.textContent = nomDe(j);
       const v = document.createElement("span"); v.className = "valeur"; v.textContent = val(j);
@@ -276,7 +281,7 @@ document.documentElement.classList.add("js-ok");
       li.style.animationDelay = (k * 0.05) + "s";
       li.style.setProperty("--part", Math.max(4, (j.valeur / max) * 100) + "%");
       const r = document.createElement("span"); r.className = "rang"; r.textContent = k + 4;
-      const img = document.createElement("img"); img.src = tete(j.nom, 32); img.alt = ""; img.loading = "lazy";
+      const img = document.createElement("img"); mettreTete(img, j, 32); img.alt = ""; img.loading = "lazy";
       const nom = document.createElement("span"); nom.className = "nom"; nom.textContent = nomDe(j);
       const v = document.createElement("span"); v.className = "valeur"; v.textContent = val(j);
       li.append(r, img, nom, v);

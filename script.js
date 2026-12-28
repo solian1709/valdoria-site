@@ -6,7 +6,7 @@ document.documentElement.classList.add("js-ok");
   const DEPOT = "solian1709/valdoria-site";
   const BRANCHE = "donnees";
   // Adresse interrogée pour le statut si le plugin n'a rien envoyé récemment
-  const SERVEUR = "91.197.6.31:22383";
+  const SERVEUR = "91.197.6.176:28659";
   const RAFRAICHIR = 90; // secondes
   // ======================
 
